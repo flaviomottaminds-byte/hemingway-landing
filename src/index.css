@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hemingway-navy: #0F172A;
+  --color-hemingway-navy-dark: #090E1A;
+  --color-hemingway-navy-light: #1E293B;
+  --color-hemingway-gold: #D4AF37;
+  --color-hemingway-gold-hover: #BF9B2A;
+  --color-hemingway-gold-light: #F3E5AB;
+  --color-hemingway-surface: #F8FAFC;
+  --color-hemingway-cream: #FAF8F2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+.font-serif-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B89024 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-button-primary {
+  background: linear-gradient(135deg, #E2C15A 0%, #D4AF37 55%, #BC9622 100%);
+  color: #0F172A;
+  box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-button-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -6px rgba(212, 175, 55, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  filter: brightness(1.04);
+}
+
+.navy-card-glow {
+  box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.12);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}

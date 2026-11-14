@@ -1,0 +1,1442 @@
+import { useState, useEffect } from 'react'
+import {
+  Award,
+  BookOpen,
+  CheckCircle2,
+  ChevronDown,
+  Clock,
+  ExternalLink,
+  FileText,
+  Globe,
+  GraduationCap,
+  HelpCircle,
+  Layers,
+  Menu,
+  MessageCircle,
+  PlayCircle,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  TrendingUp,
+  UtensilsCrossed,
+  Briefcase,
+  Scale,
+  Languages,
+  X,
+  ArrowRight,
+  Lock,
+  Check,
+} from 'lucide-react'
+import { translations, type Language, type CourseTrack } from './translations/translations'
+
+const AVA_URL = 'https://ava.hemingwayschool.com'
+
+export function App() {
+  const [lang, setLang] = useState<Language>(() => {
+    const saved = localStorage.getItem('hemingway_landing_lang') as Language | null
+    if (saved === 'pt' || saved === 'en' || saved === 'es') {
+      return saved
+    }
+    return 'pt'
+  })
+
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0)
+  const [selectedSyllabusTrack, setSelectedSyllabusTrack] = useState<CourseTrack | null>(null)
+  const [selectedEnrollTrack, setSelectedEnrollTrack] = useState<CourseTrack | null>(null)
+  const [legalModalType, setLegalModalType] = useState<'terms' | 'privacy' | null>(null)
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  const t = translations[lang]
+
+  useEffect(() => {
+    localStorage.setItem('hemingway_landing_lang', lang)
+    document.documentElement.lang = lang
+    document.title = t.meta.title
+  }, [lang, t.meta.title])
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 16)
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  const getWhatsAppUrl = (customText?: string) => {
+    const msg = encodeURIComponent(customText || t.meta.whatsappDefaultMsg)
+    return `https://wa.me/${t.meta.whatsappNumber}?text=${msg}`
+  }
+
+  const getTrackIcon = (trackId: string) => {
+    switch (trackId) {
+      case 'hospitality':
+        return <UtensilsCrossed className="w-6 h-6 text-[#D4AF37]" />
+      case 'leadership':
+        return <Briefcase className="w-6 h-6 text-[#D4AF37]" />
+      case 'integration':
+        return <Scale className="w-6 h-6 text-[#D4AF37]" />
+      case 'english':
+        return <Languages className="w-6 h-6 text-[#D4AF37]" />
+      default:
+        return <GraduationCap className="w-6 h-6 text-[#D4AF37]" />
+    }
+  }
+
+  const getPillarIcon = (index: number) => {
+    switch (index) {
+      case 0:
+        return <Globe className="w-6 h-6 text-[#D4AF37]" />
+      case 1:
+        return <FileText className="w-6 h-6 text-[#D4AF37]" />
+      case 2:
+        return <MessageCircle className="w-6 h-6 text-[#D4AF37]" />
+      default:
+        return <Award className="w-6 h-6 text-[#D4AF37]" />
+    }
+  }
+
+  const handleLanguageChange = (newLang: Language) => {
+    setLang(newLang)
+    if (selectedSyllabusTrack) {
+      const updated = translations[newLang].tracksSection.tracks.find(
+        (tr) => tr.id === selectedSyllabusTrack.id,
+      )
+      if (updated) setSelectedSyllabusTrack(updated)
+    }
+    if (selectedEnrollTrack) {
+      const updated = translations[newLang].tracksSection.tracks.find(
+        (tr) => tr.id === selectedEnrollTrack.id,
+      )
+      if (updated) setSelectedEnrollTrack(updated)
+    }
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
+      {/* =====================================================================
+          1. HEADER FIXO (NAVEGAÇÃO INSTITUCIONAL + SELETOR PT/EN/ES + AVA)
+      ===================================================================== */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isScrolled
+            ? 'bg-[#0F172A]/98 backdrop-blur-md shadow-xl border-b border-[#D4AF37]/30 py-2.5'
+            : 'bg-[#0F172A] border-b border-white/10 py-3.5'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+          {/* Logo Oficial Hemingway School */}
+          <a
+            href="#"
+            className="flex items-center gap-3 group focus:outline-none shrink-0"
+            aria-label="Hemingway School Home"
+          >
+            <div className="h-11 sm:h-12 px-3 py-1 rounded-xl bg-white border-2 border-[#D4AF37]/70 shadow-md flex items-center justify-center group-hover:scale-[1.02] transition-transform">
+              <img
+                src="/logo-hemingway.png"
+                alt="Hemingway School Official Logo"
+                className="h-8 sm:h-9 w-auto object-contain"
+              />
+            </div>
+            <div className="hidden xl:flex flex-col">
+              <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#D4AF37]">
+                USA • Education
+              </span>
+              <span className="text-xs text-slate-300 font-medium">
+                hemingwayschool.com
+              </span>
+            </div>
+          </a>
+
+          {/* Links de Navegação Rápida (Desktop) */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+            <a
+              href="#sobre"
+              className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-[#D4AF37] hover:bg-white/5 transition-colors"
+            >
+              {t.header.about}
+            </a>
+            <a
+              href="#trilhas"
+              className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-[#D4AF37] hover:bg-white/5 transition-colors"
+            >
+              {t.header.tracks}
+            </a>
+            <a
+              href="#metodologia"
+              className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-[#D4AF37] hover:bg-white/5 transition-colors"
+            >
+              {t.header.methodology}
+            </a>
+            <a
+              href="#certificacao"
+              className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-[#D4AF37] hover:bg-white/5 transition-colors"
+            >
+              {t.header.certification}
+            </a>
+            <a
+              href="#faq"
+              className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-[#D4AF37] hover:bg-white/5 transition-colors"
+            >
+              {t.header.faq}
+            </a>
+          </nav>
+
+          {/* Direita: Seletor de Idioma Dinâmico (PT | EN | ES) + Botão Portal do Aluno (AVA) */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            {/* Seletor de Idioma Dinâmico PT | EN | ES */}
+            <div
+              className="inline-flex items-center bg-[#1E293B] border border-[#D4AF37]/40 rounded-xl p-1 shadow-inner"
+              role="group"
+              aria-label={t.header.languageLabel}
+            >
+              {(['pt', 'en', 'es'] as Language[]).map((code) => {
+                const isActive = lang === code
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => handleLanguageChange(code)}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-[#D4AF37] text-[#0F172A] shadow-sm scale-[1.02]'
+                        : 'text-slate-300 hover:text-[#D4AF37] hover:bg-white/5'
+                    }`}
+                  >
+                    {code.toUpperCase()}
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Botão de Destaque: Portal do Aluno (AVA) */}
+            <a
+              href={AVA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold gold-button-primary shrink-0"
+            >
+              <GraduationCap className="w-4 h-4 shrink-0" />
+              <span>{t.header.studentPortalBtn}</span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+            </a>
+
+            {/* Botão Menu Mobile */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden p-2 rounded-xl bg-[#1E293B] border border-white/15 text-white hover:text-[#D4AF37] focus:outline-none cursor-pointer"
+              aria-label="Abrir Menu"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Menu Mobile Responsivo */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden bg-[#0F172A] border-t border-white/10 px-4 pt-3 pb-5 space-y-2 shadow-2xl">
+            <a
+              href="#sobre"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-100 hover:bg-white/5 hover:text-[#D4AF37]"
+            >
+              {t.header.about}
+            </a>
+            <a
+              href="#trilhas"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-100 hover:bg-white/5 hover:text-[#D4AF37]"
+            >
+              {t.header.tracks}
+            </a>
+            <a
+              href="#metodologia"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-100 hover:bg-white/5 hover:text-[#D4AF37]"
+            >
+              {t.header.methodology}
+            </a>
+            <a
+              href="#certificacao"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-100 hover:bg-white/5 hover:text-[#D4AF37]"
+            >
+              {t.header.certification}
+            </a>
+            <a
+              href="#faq"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-100 hover:bg-white/5 hover:text-[#D4AF37]"
+            >
+              {t.header.faq}
+            </a>
+            <div className="pt-2">
+              <a
+                href={AVA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-extrabold gold-button-primary"
+              >
+                <GraduationCap className="w-4 h-4" />
+                <span>{t.header.studentPortalBtn}</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* =====================================================================
+          2. HERO SECTION (DOBRA PRINCIPAL DE ALTA CONVERSÃO)
+      ===================================================================== */}
+      <section className="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 bg-[#0F172A] text-white overflow-hidden">
+        {/* Efeitos de iluminação institucional */}
+        <div
+          className="absolute inset-0 pointer-events-none opacity-30"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.25) 0%, transparent 45%), radial-gradient(circle at 85% 75%, rgba(212, 175, 55, 0.16) 0%, transparent 50%)',
+          }}
+        />
+        <div
+          className="absolute inset-0 pointer-events-none opacity-[0.04]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+          }}
+        />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            {/* Coluna Esquerda: Copy de Alta Conversão + CTAs */}
+            <div className="lg:col-span-7 space-y-6 text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#F3E5AB] text-xs font-bold tracking-wider uppercase">
+                <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <span>{t.hero.badge}</span>
+              </div>
+
+              <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.12] text-white">
+                {t.hero.headline}
+                <span className="gold-gradient-text block sm:inline">
+                  {t.hero.headlineHighlight}
+                </span>
+              </h1>
+
+              <p className="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed max-w-2xl font-normal">
+                {t.hero.subheadline}
+              </p>
+
+              {/* CTAs Primário e Secundário */}
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
+                <a
+                  href="#trilhas"
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl text-base font-extrabold gold-button-primary"
+                >
+                  <span>{t.hero.primaryCta}</span>
+                  <ArrowRight className="w-5 h-5" />
+                </a>
+
+                <a
+                  href={AVA_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl text-base font-bold bg-white/5 hover:bg-white/10 text-white border border-[#D4AF37]/50 hover:border-[#D4AF37] transition-all"
+                >
+                  <GraduationCap className="w-5 h-5 text-[#D4AF37]" />
+                  <span>{t.hero.secondaryCta}</span>
+                  <ExternalLink className="w-4 h-4 text-[#D4AF37]" />
+                </a>
+              </div>
+
+              {/* Selos de Confiança Rápida */}
+              <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-white/10">
+                <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-200">
+                  <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                  <span>{t.hero.trustItems.languages}</span>
+                </div>
+                <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-200">
+                  <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                  <span>{t.hero.trustItems.certificate}</span>
+                </div>
+                <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-200">
+                  <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                  <span>{t.hero.trustItems.liveSupport}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Coluna Direita: Showcase Visual do Ecossistema Hemingway School (AVA + Certificado) */}
+            <div className="lg:col-span-5">
+              <div className="relative mx-auto max-w-md lg:max-w-none">
+                {/* Moldura Principal Dourada/Marinho */}
+                <div className="rounded-3xl bg-gradient-to-b from-[#1E293B] to-[#0B1221] border border-[#D4AF37]/40 p-6 sm:p-7 shadow-2xl relative overflow-hidden">
+                  {/* Topo do Card Mock AVA */}
+                  <div className="flex items-center justify-between gap-2 pb-5 border-b border-white/10">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-white p-1.5 flex items-center justify-center border border-[#D4AF37]">
+                        <img
+                          src="/favicon.svg"
+                          alt="Hemingway Emblem"
+                          className="w-7 h-7 object-contain"
+                        />
+                      </div>
+                      <div>
+                        <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#D4AF37] block">
+                          {t.hero.previewCard.tag}
+                        </span>
+                        <h3 className="text-sm sm:text-base font-bold text-white">
+                          {t.hero.previewCard.title}
+                        </h3>
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      {t.hero.previewCard.liveBadge}
+                    </span>
+                  </div>
+
+                  {/* Vídeo-aula + Apostila Interativa Preview */}
+                  <div className="my-5 rounded-2xl bg-[#0F172A] border border-white/10 p-4 space-y-3.5">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2 text-xs font-bold text-[#F3E5AB]">
+                        <PlayCircle className="w-4 h-4 text-[#D4AF37]" />
+                        <span>{t.hero.previewCard.subtitle}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded bg-[#D4AF37] text-[#0F172A] text-[10px] font-extrabold">
+                          PT
+                        </span>
+                        <span className="px-2 py-0.5 rounded bg-white/10 text-white text-[10px] font-bold">
+                          EN
+                        </span>
+                        <span className="px-2 py-0.5 rounded bg-white/10 text-white text-[10px] font-bold">
+                          ES
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-gradient-to-r from-[#1E293B] to-[#0F172A] border border-[#D4AF37]/25 flex items-center gap-3.5">
+                      <div className="w-11 h-11 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center shrink-0">
+                        <BookOpen className="w-5 h-5 text-[#D4AF37]" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs sm:text-sm font-bold text-white truncate">
+                          {t.hero.previewCard.moduleTitle}
+                        </p>
+                        <p className="text-[11px] text-slate-300 truncate mt-0.5">
+                          {t.hero.previewCard.moduleMeta}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Barra de Progresso Ilustrativa */}
+                    <div className="space-y-1.5">
+                      <div className="flex justify-between text-[11px] text-slate-300 font-semibold">
+                        <span>Hospitality • Leadership • US Rights • English</span>
+                        <span className="text-[#D4AF37]">100% Online</span>
+                      </div>
+                      <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                        <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB]" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Card de Certificado Verificável */}
+                  <div className="rounded-2xl bg-gradient-to-r from-[#D4AF37]/20 via-[#D4AF37]/10 to-transparent border border-[#D4AF37]/40 p-4 flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-[#D4AF37] text-[#0F172A] flex items-center justify-center shrink-0 shadow-md">
+                      <Award className="w-6 h-6" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h4 className="text-xs sm:text-sm font-extrabold text-white">
+                        {t.hero.previewCard.certReadyTitle}
+                      </h4>
+                      <p className="text-[11px] text-slate-300 leading-snug">
+                        {t.hero.previewCard.certReadySub}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Rodapé do Card apontando para o AVA */}
+                  <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+                    <span className="text-slate-400 font-mono">
+                      {t.hero.previewCard.avaAccessLabel}
+                    </span>
+                    <a
+                      href={AVA_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-bold text-[#D4AF37] hover:underline"
+                    >
+                      <span>{t.header.studentPortalShort}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Barra de Métricas Institucionais */}
+          <div className="mt-14 pt-10 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#D4AF37]">
+                {t.hero.stats.studentsValue}
+              </div>
+              <div className="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
+                {t.hero.stats.studentsLabel}
+              </div>
+            </div>
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#D4AF37]">
+                {t.hero.stats.tracksValue}
+              </div>
+              <div className="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
+                {t.hero.stats.tracksLabel}
+              </div>
+            </div>
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#D4AF37]">
+                {t.hero.stats.languagesValue}
+              </div>
+              <div className="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
+                {t.hero.stats.languagesLabel}
+              </div>
+            </div>
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#D4AF37]">
+                {t.hero.stats.satisfactionValue}
+              </div>
+              <div className="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
+                {t.hero.stats.satisfactionLabel}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SEÇÃO INSTITUCIONAL: SOBRE A ESCOLA (#sobre)
+      ===================================================================== */}
+      <section id="sobre" className="py-20 sm:py-24 bg-white border-b border-slate-200/80 scroll-mt-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center space-y-4">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0F172A] text-[#D4AF37] text-xs font-extrabold tracking-widest uppercase">
+              {t.about.eyebrow}
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
+              {t.about.title}
+            </h2>
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+              {t.about.description}
+            </p>
+          </div>
+
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-7 hover:border-[#D4AF37] transition-all shadow-xs">
+              <div className="w-12 h-12 rounded-xl bg-[#0F172A] text-[#D4AF37] flex items-center justify-center mb-5 shadow-md">
+                <TrendingUp className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-extrabold text-[#0F172A] mb-2">
+                {t.about.missionTitle}
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {t.about.missionText}
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-7 hover:border-[#D4AF37] transition-all shadow-xs">
+              <div className="w-12 h-12 rounded-xl bg-[#0F172A] text-[#D4AF37] flex items-center justify-center mb-5 shadow-md">
+                <Globe className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-extrabold text-[#0F172A] mb-2">
+                {t.about.visionTitle}
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {t.about.visionText}
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-7 hover:border-[#D4AF37] transition-all shadow-xs">
+              <div className="w-12 h-12 rounded-xl bg-[#0F172A] text-[#D4AF37] flex items-center justify-center mb-5 shadow-md">
+                <ShieldCheck className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-extrabold text-[#0F172A] mb-2">
+                {t.about.valuesTitle}
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {t.about.valuesText}
+              </p>
+            </div>
+          </div>
+
+          {/* Citação Institucional */}
+          <div className="mt-12 rounded-3xl bg-[#0F172A] text-white p-8 sm:p-10 border border-[#D4AF37]/40 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="space-y-2 max-w-3xl">
+              <p className="font-serif-display italic text-lg sm:text-xl text-[#F3E5AB] leading-relaxed">
+                {t.about.bannerQuote}
+              </p>
+              <p className="text-xs sm:text-sm font-bold text-[#D4AF37] uppercase tracking-wider">
+                — {t.about.bannerAuthor}
+              </p>
+            </div>
+            <a
+              href="#trilhas"
+              className="px-6 py-3.5 rounded-xl text-sm font-extrabold gold-button-primary shrink-0 flex items-center gap-2"
+            >
+              <span>{t.hero.primaryCta}</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          3. VITRINE DE TRILHAS E CURSOS (CARDS DE VENDA — #trilhas)
+      ===================================================================== */}
+      <section id="trilhas" className="py-20 sm:py-28 bg-[#F8FAFC] scroll-mt-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Cabeçalho da Vitrine */}
+          <div className="max-w-3xl mx-auto text-center space-y-4">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/50 text-[#0F172A] text-xs font-extrabold tracking-widest uppercase">
+              <Layers className="w-3.5 h-3.5 text-[#0F172A]" />
+              <span>{t.tracksSection.eyebrow}</span>
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F172A] tracking-tight">
+              {t.tracksSection.title}
+            </h2>
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+              {t.tracksSection.subtitle}
+            </p>
+          </div>
+
+          {/* Grade Elegante com os 4 Cards das Trilhas Principais */}
+          <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {t.tracksSection.tracks.map((track) => (
+              <article
+                key={track.id}
+                className="group rounded-3xl bg-white border-2 border-slate-200/90 hover:border-[#D4AF37] transition-all duration-300 navy-card-glow flex flex-col justify-between overflow-hidden"
+              >
+                {/* Topo do Card (Faixa Azul Marinho Profundo + Selo Certificado Incluso) */}
+                <div>
+                  <div className="bg-[#0F172A] px-6 py-5 sm:px-8 sm:py-6 border-b border-[#D4AF37]/30 flex items-start justify-between gap-4">
+                    <div className="flex items-center gap-3.5">
+                      <div className="w-12 h-12 rounded-2xl bg-white/10 border border-[#D4AF37]/40 flex items-center justify-center shrink-0">
+                        {getTrackIcon(track.id)}
+                      </div>
+                      <div>
+                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#D4AF37] block">
+                          {track.categoryTag}
+                        </span>
+                        <h3 className="text-xl sm:text-2xl font-extrabold text-white mt-0.5 leading-snug">
+                          {track.title}
+                        </h3>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Barra de Metadados Obrigatórios: Carga Horária, Idiomas (PT/EN/ES) e Selo Certificado Incluso */}
+                  <div className="bg-[#FAF8F2] px-6 py-3.5 sm:px-8 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs font-bold">
+                    <div className="flex flex-wrap items-center gap-4 text-[#0F172A]">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Clock className="w-4 h-4 text-[#B89024]" />
+                        <span>{track.workload}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Globe className="w-4 h-4 text-[#B89024]" />
+                        <span>{track.languagesLabel}</span>
+                      </span>
+                    </div>
+
+                    {/* Selo de Certificado Incluso */}
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F172A] text-[#D4AF37] border border-[#D4AF37]/50 text-[11px] font-extrabold uppercase tracking-wide shadow-xs">
+                      <Award className="w-3.5 h-3.5 text-[#D4AF37]" />
+                      <span>{track.certificateBadge}</span>
+                    </span>
+                  </div>
+
+                  {/* Corpo do Card */}
+                  <div className="p-6 sm:p-8 space-y-5">
+                    <p className="text-sm sm:text-base font-bold text-[#0F172A] bg-slate-100/80 border-l-4 border-[#D4AF37] pl-3.5 py-2 rounded-r-xl">
+                      {track.subtitle}
+                    </p>
+
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      {track.description}
+                    </p>
+
+                    {/* Tópicos de Destaque da Trilha */}
+                    <ul className="space-y-2.5 pt-1">
+                      {track.highlights.map((item, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 font-medium"
+                        >
+                          <div className="w-5 h-5 rounded-full bg-[#D4AF37]/20 text-[#0F172A] flex items-center justify-center shrink-0 mt-0.5">
+                            <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                          </div>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Rodapé do Card: Botão "Matricular-se Agora" + Botão de Ementa */}
+                <div className="px-6 pb-6 pt-4 sm:px-8 sm:pb-8 border-t border-slate-100 bg-slate-50/60 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedEnrollTrack(track)}
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold gold-button-primary cursor-pointer"
+                  >
+                    <span>{track.ctaLabel}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSyllabusTrack(track)}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold text-[#0F172A] bg-white hover:bg-slate-100 border border-slate-300 transition-colors cursor-pointer"
+                  >
+                    <BookOpen className="w-4 h-4 text-[#0F172A]" />
+                    <span>{t.tracksSection.viewSyllabusBtn}</span>
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          4. COMO FUNCIONA A METODOLOGIA (4 PILARES — #metodologia)
+      ===================================================================== */}
+      <section
+        id="metodologia"
+        className="py-20 sm:py-28 bg-[#0F172A] text-white relative overflow-hidden scroll-mt-20"
+      >
+        <div
+          className="absolute inset-0 pointer-events-none opacity-20"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.25) 0%, transparent 45%)',
+          }}
+        />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center space-y-4">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-extrabold tracking-widest uppercase">
+              {t.methodologySection.eyebrow}
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+              {t.methodologySection.title}
+            </h2>
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+              {t.methodologySection.subtitle}
+            </p>
+          </div>
+
+          {/* Os 4 Pilares */}
+          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {t.methodologySection.pillars.map((pillar, index) => (
+              <div
+                key={pillar.step}
+                className="rounded-3xl bg-[#1E293B]/90 border border-white/10 hover:border-[#D4AF37]/60 p-7 flex flex-col justify-between transition-all duration-300 shadow-xl"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-6">
+                    <span className="text-xs font-extrabold tracking-widest uppercase text-[#D4AF37] bg-[#D4AF37]/10 px-3 py-1 rounded-lg border border-[#D4AF37]/30">
+                      {pillar.step}
+                    </span>
+                    <div className="w-12 h-12 rounded-2xl bg-[#0F172A] border border-[#D4AF37]/40 flex items-center justify-center shadow-md">
+                      {getPillarIcon(index)}
+                    </div>
+                  </div>
+
+                  <h3 className="text-xl font-extrabold text-white mb-3">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    {pillar.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-white/10 flex items-center gap-2 text-xs font-bold text-[#F3E5AB]">
+                  <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                  <span>{pillar.highlightTag}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Faixa de Acesso Rápido ao AVA */}
+          <div className="mt-14 rounded-3xl bg-gradient-to-r from-[#1E293B] via-[#1E293B] to-[#0F172A] border border-[#D4AF37]/40 p-7 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div className="space-y-2 text-center lg:text-left max-w-2xl">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+                {t.methodologySection.bottomCalloutTitle}
+              </h3>
+              <p className="text-sm sm:text-base text-slate-300">
+                {t.methodologySection.bottomCalloutDesc}
+              </p>
+            </div>
+            <a
+              href={AVA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-7 py-4 rounded-xl text-sm sm:text-base font-extrabold gold-button-primary shrink-0 inline-flex items-center gap-2.5"
+            >
+              <GraduationCap className="w-5 h-5" />
+              <span>{t.methodologySection.bottomCalloutCta}</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SEÇÃO DE CERTIFICAÇÃO VERIFICÁVEL (#certificacao)
+      ===================================================================== */}
+      <section
+        id="certificacao"
+        className="py-20 sm:py-28 bg-[#FAF8F2] border-y border-slate-200 scroll-mt-20"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Esquerda: Explicação e Benefícios do Certificado nos EUA */}
+            <div className="lg:col-span-5 space-y-6">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0F172A] text-[#D4AF37] text-xs font-extrabold tracking-widest uppercase">
+                <Award className="w-3.5 h-3.5" />
+                <span>{t.certificationSection.eyebrow}</span>
+              </span>
+
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
+                {t.certificationSection.title}
+              </h2>
+
+              <p className="text-base text-slate-600 leading-relaxed">
+                {t.certificationSection.subtitle}
+              </p>
+
+              <div className="space-y-4 pt-2">
+                {t.certificationSection.benefits.map((b, i) => (
+                  <div
+                    key={i}
+                    className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-slate-200 shadow-xs"
+                  >
+                    <div className="w-9 h-9 rounded-xl bg-[#0F172A] text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
+                      <ShieldCheck className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm sm:text-base font-extrabold text-[#0F172A]">
+                        {b.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+                        {b.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-3 flex flex-col sm:flex-row gap-3">
+                <a
+                  href="#trilhas"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold gold-button-primary"
+                >
+                  <span>{t.certificationSection.ctaPrimary}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <a
+                  href={AVA_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold bg-[#0F172A] text-white hover:bg-[#1E293B] transition-colors"
+                >
+                  <span>{t.certificationSection.ctaSecondary}</span>
+                  <ExternalLink className="w-4 h-4 text-[#D4AF37]" />
+                </a>
+              </div>
+            </div>
+
+            {/* Direita: Diploma / Certificado Oficial Mockup Institucional */}
+            <div className="lg:col-span-7">
+              <div className="rounded-3xl bg-[#0F172A] p-3 sm:p-5 shadow-2xl border-2 border-[#D4AF37]">
+                <div className="rounded-2xl bg-[#FAF8F2] border-2 border-[#D4AF37]/70 p-6 sm:p-10 text-center relative overflow-hidden">
+                  {/* Cantoneiras decorativas */}
+                  <div className="flex items-center justify-between border-b-2 border-[#0F172A]/10 pb-5">
+                    <div className="flex items-center gap-2.5 text-left">
+                      <img
+                        src="/favicon.svg"
+                        alt="Hemingway Crest"
+                        className="w-11 h-11 object-contain"
+                      />
+                      <div>
+                        <p className="text-sm sm:text-base font-extrabold tracking-wider text-[#0F172A]">
+                          {t.certificationSection.certMock.header}
+                        </p>
+                        <p className="text-[10px] font-bold tracking-widest text-[#B89024] uppercase">
+                          {t.certificationSection.certMock.subHeader}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span className="hidden sm:inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#0F172A] text-[#D4AF37] text-[10px] font-extrabold tracking-wider uppercase">
+                      <Star className="w-3 h-3 fill-[#D4AF37]" />
+                      {t.certificationSection.certMock.sealText}
+                    </span>
+                  </div>
+
+                  <div className="py-7 sm:py-8 space-y-3">
+                    <p className="text-xs sm:text-sm text-slate-600 italic font-serif-display">
+                      {t.certificationSection.certMock.certifiesThat}
+                    </p>
+                    <p className="text-xl sm:text-3xl font-serif-display font-bold text-[#0F172A] tracking-wide border-b border-[#D4AF37] inline-block px-6 pb-1">
+                      {t.certificationSection.certMock.sampleStudent}
+                    </p>
+                    <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
+                      {t.certificationSection.certMock.completedText}
+                    </p>
+                    <p className="text-base sm:text-xl font-extrabold text-[#0F172A] pt-1">
+                      “{t.certificationSection.certMock.sampleCourse}”
+                    </p>
+                    <p className="text-xs font-bold text-[#B89024] uppercase tracking-wider">
+                      {t.certificationSection.certMock.workloadText}
+                    </p>
+                  </div>
+
+                  {/* Rodapé do Certificado */}
+                  <div className="pt-5 border-t border-[#0F172A]/15 grid grid-cols-3 items-center gap-2 text-left text-[11px]">
+                    <div>
+                      <span className="text-slate-500 block">
+                        {t.certificationSection.certMock.dateLabel}
+                      </span>
+                      <span className="font-bold text-[#0F172A]">
+                        {t.certificationSection.certMock.dateValue}
+                      </span>
+                    </div>
+
+                    <div className="text-center">
+                      <div className="w-12 h-12 mx-auto rounded-full bg-[#0F172A] border-2 border-[#D4AF37] flex items-center justify-center text-[#D4AF37] shadow-md">
+                        <Award className="w-6 h-6" />
+                      </div>
+                      <span className="text-[9px] font-bold text-slate-500 block mt-1">
+                        {t.certificationSection.certMock.directorRole}
+                      </span>
+                    </div>
+
+                    <div className="text-right">
+                      <span className="text-slate-500 block">
+                        {t.certificationSection.certMock.verifyCodeLabel}
+                      </span>
+                      <span className="font-mono font-extrabold text-[#0F172A] bg-[#D4AF37]/25 px-2 py-0.5 rounded">
+                        {t.certificationSection.certMock.verifyCodeValue}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          5. SEÇÃO DE PERGUNTAS FREQUENTES (FAQ — #faq)
+      ===================================================================== */}
+      <section id="faq" className="py-20 sm:py-28 bg-white scroll-mt-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center space-y-4">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/50 text-[#0F172A] text-xs font-extrabold tracking-widest uppercase">
+              <HelpCircle className="w-3.5 h-3.5" />
+              <span>{t.faqSection.eyebrow}</span>
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
+              {t.faqSection.title}
+            </h2>
+            <p className="text-base sm:text-lg text-slate-600">
+              {t.faqSection.subtitle}
+            </p>
+          </div>
+
+          {/* Acordeão com as 5 Dúvidas Mais Comuns */}
+          <div className="mt-12 space-y-4">
+            {t.faqSection.items.map((item, idx) => {
+              const isOpen = openFaqIndex === idx
+              return (
+                <div
+                  key={idx}
+                  className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
+                    isOpen
+                      ? 'bg-[#F8FAFC] border-[#D4AF37] shadow-md'
+                      : 'bg-white border-slate-200 hover:border-slate-300'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                    className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer"
+                    aria-expanded={isOpen}
+                  >
+                    <span className="text-base sm:text-lg font-extrabold text-[#0F172A]">
+                      {item.question}
+                    </span>
+                    <div
+                      className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                        isOpen
+                          ? 'bg-[#0F172A] text-[#D4AF37] rotate-180'
+                          : 'bg-slate-100 text-slate-600'
+                      }`}
+                    >
+                      <ChevronDown className="w-5 h-5" />
+                    </div>
+                  </button>
+
+                  {isOpen && (
+                    <div className="px-6 pb-6 pt-1 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-200/60">
+                      {item.answer}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+
+          {/* Box de Atendimento Direto com Consultor */}
+          <div className="mt-12 rounded-3xl bg-[#FAF8F2] border border-[#D4AF37]/50 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5 text-center sm:text-left">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-md mx-auto sm:mx-0">
+                <MessageCircle className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A]">
+                  {t.faqSection.stillHaveQuestions}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600">
+                  PT • EN • ES — WhatsApp Direct Support
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold transition-colors inline-flex items-center gap-2 shrink-0 shadow-md"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>{t.faqSection.talkToAdvisorBtn}</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          RODAPÉ INSTITUCIONAL COMPLETO (FOOTER)
+      ===================================================================== */}
+      <footer className="bg-[#0F172A] text-slate-300 border-t-2 border-[#D4AF37]/40 mt-auto">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+            {/* Coluna 1: Identidade Hemingway School */}
+            <div className="lg:col-span-4 space-y-4">
+              <div className="inline-flex items-center px-3.5 py-1.5 rounded-xl bg-white border-2 border-[#D4AF37]">
+                <img
+                  src="/logo-hemingway.png"
+                  alt="Hemingway School Logo"
+                  className="h-9 w-auto object-contain"
+                />
+              </div>
+              <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
+                {t.footer.description}
+              </p>
+              <div className="flex items-center gap-2 text-xs font-bold text-[#D4AF37]">
+                <Globe className="w-4 h-4" />
+                <span>{t.footer.madeForCommunity}</span>
+              </div>
+            </div>
+
+            {/* Coluna 2: Navegação Rápida */}
+            <div className="lg:col-span-2 space-y-3">
+              <h4 className="text-xs font-extrabold uppercase tracking-widest text-[#D4AF37]">
+                {t.footer.navigationTitle}
+              </h4>
+              <ul className="space-y-2.5 text-sm">
+                <li>
+                  <a href="#sobre" className="hover:text-[#D4AF37] transition-colors">
+                    {t.header.about}
+                  </a>
+                </li>
+                <li>
+                  <a href="#trilhas" className="hover:text-[#D4AF37] transition-colors">
+                    {t.header.tracks}
+                  </a>
+                </li>
+                <li>
+                  <a href="#metodologia" className="hover:text-[#D4AF37] transition-colors">
+                    {t.header.methodology}
+                  </a>
+                </li>
+                <li>
+                  <a href="#certificacao" className="hover:text-[#D4AF37] transition-colors">
+                    {t.header.certification}
+                  </a>
+                </li>
+                <li>
+                  <a href="#faq" className="hover:text-[#D4AF37] transition-colors">
+                    {t.header.faq}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Coluna 3: Institucional & Termos */}
+            <div className="lg:col-span-3 space-y-3">
+              <h4 className="text-xs font-extrabold uppercase tracking-widest text-[#D4AF37]">
+                {t.footer.institutionalTitle}
+              </h4>
+              <ul className="space-y-2.5 text-sm">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setLegalModalType('terms')}
+                    className="hover:text-[#D4AF37] transition-colors text-left cursor-pointer"
+                  >
+                    {t.footer.termsOfUse}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setLegalModalType('privacy')}
+                    className="hover:text-[#D4AF37] transition-colors text-left cursor-pointer"
+                  >
+                    {t.footer.privacyPolicy}
+                  </button>
+                </li>
+                <li>
+                  <a href="#certificacao" className="hover:text-[#D4AF37] transition-colors">
+                    {t.footer.certificateValidation}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#D4AF37] transition-colors inline-flex items-center gap-1.5"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>{t.footer.academicSupport}</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Coluna 4: Card de Atalho Direto para o AVA */}
+            <div className="lg:col-span-3">
+              <div className="rounded-2xl bg-[#1E293B] border border-[#D4AF37]/40 p-5 space-y-3.5">
+                <div className="flex items-center gap-2 text-[#D4AF37] text-xs font-extrabold uppercase tracking-wider">
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>ava.hemingwayschool.com</span>
+                </div>
+                <h4 className="text-base font-extrabold text-white">
+                  {t.footer.studentPortalCardTitle}
+                </h4>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  {t.footer.studentPortalCardDesc}
+                </p>
+                <a
+                  href={AVA_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3 px-4 rounded-xl text-xs font-extrabold gold-button-primary flex items-center justify-center gap-2"
+                >
+                  <GraduationCap className="w-4 h-4" />
+                  <span>{t.footer.studentPortalCardBtn}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Direitos Autorais e Seletor de Idioma no Rodapé */}
+          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <p>{t.footer.copyright}</p>
+            <div className="flex items-center gap-4">
+              <a
+                href={AVA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#D4AF37] hover:underline font-bold inline-flex items-center gap-1"
+              >
+                <span>https://ava.hemingwayschool.com</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      {/* =====================================================================
+          BOTÃO FLUTUANTE DE WHATSAPP (CANTO INFERIOR DIREITO)
+      ===================================================================== */}
+      <div className="fixed bottom-5 right-5 z-40 flex items-center gap-3">
+        <a
+          href={getWhatsAppUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t.whatsappWidget.ariaLabel}
+          className="group flex items-center gap-3 bg-emerald-600 hover:bg-emerald-500 text-white pl-4 pr-5 py-3.5 rounded-full shadow-2xl border-2 border-white/20 transition-all duration-300 hover:scale-105"
+        >
+          <div className="relative flex items-center justify-center w-9 h-9 rounded-full bg-white text-emerald-600 shrink-0 shadow-sm">
+            <MessageCircle className="w-5 h-5 fill-emerald-600" />
+            <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#D4AF37] border-2 border-emerald-600" />
+          </div>
+          <div className="text-left">
+            <span className="block text-[10px] uppercase tracking-wider font-extrabold text-emerald-100 leading-none">
+              {t.whatsappWidget.tooltipTitle}
+            </span>
+            <span className="block text-xs sm:text-sm font-extrabold text-white leading-tight mt-0.5">
+              {t.whatsappWidget.tooltipSub}
+            </span>
+          </div>
+        </a>
+      </div>
+
+      {/* =====================================================================
+          MODAL 1: MATRÍCULA RÁPIDA (DIRECIONA PARA O AVA OU CONSULTOR WHATSAPP)
+      ===================================================================== */}
+      {selectedEnrollTrack && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setSelectedEnrollTrack(null)}
+        >
+          <div
+            className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-[#D4AF37]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="bg-[#0F172A] px-6 py-5 border-b border-[#D4AF37]/40 flex items-center justify-between gap-4">
+              <div>
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#D4AF37] block">
+                  {selectedEnrollTrack.categoryTag}
+                </span>
+                <h3 className="text-lg font-extrabold text-white">
+                  {t.tracksSection.enrollModalTitle}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedEnrollTrack(null)}
+                className="p-1.5 rounded-xl bg-white/10 text-slate-300 hover:text-white cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-5">
+              <div className="p-4 rounded-2xl bg-[#FAF8F2] border border-[#D4AF37]/40">
+                <p className="text-xs font-bold text-slate-500 uppercase">
+                  {selectedEnrollTrack.workload} • {selectedEnrollTrack.languagesLabel} •{' '}
+                  {selectedEnrollTrack.certificateBadge}
+                </p>
+                <p className="text-base font-extrabold text-[#0F172A] mt-0.5">
+                  {selectedEnrollTrack.title}
+                </p>
+              </div>
+
+              <p className="text-sm text-slate-600">
+                {t.tracksSection.enrollModalSubtitle}
+              </p>
+
+              {/* Opção 1: Ir direto para o AVA */}
+              <div className="p-5 rounded-2xl bg-[#0F172A] text-white space-y-3 border border-[#D4AF37]/40">
+                <div className="flex items-center gap-2.5">
+                  <GraduationCap className="w-5 h-5 text-[#D4AF37]" />
+                  <h4 className="text-sm font-extrabold">
+                    {t.tracksSection.enrollOptionAvaTitle}
+                  </h4>
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  {t.tracksSection.enrollOptionAvaDesc}
+                </p>
+                <a
+                  href={AVA_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold gold-button-primary flex items-center justify-center gap-2"
+                >
+                  <span>{t.tracksSection.enrollOptionAvaBtn}</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
+
+              {/* Opção 2: Falar com Consultor de Matrículas no WhatsApp */}
+              <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-3">
+                <div className="flex items-center gap-2.5">
+                  <MessageCircle className="w-5 h-5 text-emerald-700" />
+                  <h4 className="text-sm font-extrabold text-[#0F172A]">
+                    {t.tracksSection.enrollOptionWhatsappTitle}
+                  </h4>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {t.tracksSection.enrollOptionWhatsappDesc}
+                </p>
+                <a
+                  href={getWhatsAppUrl(
+                    `Olá! Quero me matricular na trilha "${selectedEnrollTrack.title}" da Hemingway School.`,
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors flex items-center justify-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>{t.tracksSection.enrollOptionWhatsappBtn}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =====================================================================
+          MODAL 2: EMENTA DETALHADA DA TRILHA (SYLLABUS)
+      ===================================================================== */}
+      {selectedSyllabusTrack && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setSelectedSyllabusTrack(null)}
+        >
+          <div
+            className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border-2 border-[#D4AF37]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="sticky top-0 bg-[#0F172A] px-6 py-5 border-b border-[#D4AF37]/40 flex items-center justify-between gap-4 z-10">
+              <div>
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#D4AF37] block">
+                  {t.tracksSection.syllabusModalTitle}
+                </span>
+                <h3 className="text-lg sm:text-xl font-extrabold text-white">
+                  {selectedSyllabusTrack.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedSyllabusTrack(null)}
+                className="p-1.5 rounded-xl bg-white/10 text-slate-300 hover:text-white cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 sm:p-8 space-y-6">
+              <div className="flex flex-wrap items-center gap-3 text-xs font-extrabold">
+                <span className="px-3 py-1 rounded-full bg-[#0F172A] text-[#D4AF37]">
+                  {selectedSyllabusTrack.workload}
+                </span>
+                <span className="px-3 py-1 rounded-full bg-slate-100 text-[#0F172A]">
+                  {selectedSyllabusTrack.modulesCount}
+                </span>
+                <span className="px-3 py-1 rounded-full bg-[#D4AF37]/20 text-[#0F172A]">
+                  {selectedSyllabusTrack.languagesLabel}
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                {selectedSyllabusTrack.syllabus.map((s, idx) => (
+                  <div
+                    key={idx}
+                    className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200 space-y-1"
+                  >
+                    <h4 className="text-sm font-extrabold text-[#0F172A]">
+                      {s.module}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-slate-600">{s.topics}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="p-4 rounded-2xl bg-[#FAF8F2] border border-[#D4AF37]/50">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[#B89024] block">
+                  {t.tracksSection.careerOutcomeLabel}
+                </span>
+                <p className="text-xs sm:text-sm font-semibold text-[#0F172A] mt-1">
+                  {selectedSyllabusTrack.careerImpact}
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row justify-end gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedSyllabusTrack(null)}
+                  className="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 cursor-pointer"
+                >
+                  {t.tracksSection.closeBtn}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const track = selectedSyllabusTrack
+                    setSelectedSyllabusTrack(null)
+                    setSelectedEnrollTrack(track)
+                  }}
+                  className="px-6 py-3 rounded-xl text-xs sm:text-sm font-extrabold gold-button-primary cursor-pointer inline-flex items-center justify-center gap-2"
+                >
+                  <span>{selectedSyllabusTrack.ctaLabel}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =====================================================================
+          MODAL 3: TERMOS DE USO & POLÍTICA DE PRIVACIDADE
+      ===================================================================== */}
+      {legalModalType && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setLegalModalType(null)}
+        >
+          <div
+            className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-[#D4AF37]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="bg-[#0F172A] px-6 py-4 border-b border-[#D4AF37]/40 flex items-center justify-between">
+              <h3 className="text-base font-extrabold text-white">
+                {legalModalType === 'terms'
+                  ? t.footer.legalModalTermsTitle
+                  : t.footer.legalModalPrivacyTitle}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setLegalModalType(null)}
+                className="p-1.5 rounded-xl bg-white/10 text-slate-300 hover:text-white cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-6 space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {legalModalType === 'terms'
+                  ? t.footer.legalModalTermsBody
+                  : t.footer.legalModalPrivacyBody}
+              </p>
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setLegalModalType(null)}
+                  className="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-[#0F172A] text-[#D4AF37] cursor-pointer"
+                >
+                  {t.tracksSection.closeBtn}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export default App
