@@ -178,6 +178,9 @@ export interface TranslationContent {
     studentPortalCardTitle: string
     studentPortalCardDesc: string
     studentPortalCardBtn: string
+    companyEntity: string
+    companyAddress: string
+    companyDoc: string
     copyright: string
     madeForCommunity: string
     legalModalTermsTitle: string
@@ -515,7 +518,7 @@ export const translations: Record<Language, TranslationContent> = {
         sampleCourse: 'Hospitality, Leadership & American Service Standards',
         workloadText: 'Carga Horária: 40 Horas • Modalidade: Educação Profissional Continuada',
         dateLabel: 'Emitido em',
-        dateValue: 'Miami, FL • USA',
+        dateValue: 'Stuart, FL • USA',
         verifyCodeLabel: 'Código de Verificação',
         verifyCodeValue: 'HS-USA-2026-8941',
         directorRole: 'Academic Board • Hemingway School',
@@ -578,14 +581,18 @@ export const translations: Record<Language, TranslationContent> = {
       studentPortalCardDesc:
         'Acesse agora o Ambiente Virtual de Aprendizagem (AVA) para continuar suas aulas, baixar apostilas e emitir seu certificado.',
       studentPortalCardBtn: 'Acessar Portal do Aluno (AVA)',
-      copyright: '© 2026 Hemingway School (hemingwayschool.com). Todos os direitos reservados.',
+      companyEntity: 'BRAZILIAN EDUCATION LLC',
+      companyAddress: '759 SW Federal Highway, Suite 304, Stuart, FL 34994, USA',
+      companyDoc: 'Florida LLC • Document # L21000524316',
+      copyright:
+        '© 2026 Hemingway School — Brazilian Education LLC (Stuart, FL, USA). Todos os direitos reservados.',
       madeForCommunity: 'Educação Profissional Multilíngue nos EUA • PT | EN | ES',
       legalModalTermsTitle: 'Termos de Uso — Hemingway School',
       legalModalTermsBody:
-        'O acesso ao portal institucional hemingwayschool.com e ao Ambiente Virtual de Aprendizagem (ava.hemingwayschool.com) destina-se à qualificação profissional e educacional de seus alunos matriculados. Os materiais didáticos, apostilas em PDF e vídeo-aulas possuem direitos autorais reservados à Hemingway School. A emissão do Certificado de Conclusão ocorre mediante o cumprimento da trilha pedagógica e aprovação na avaliação final correspondente na plataforma.',
+        'O portal institucional hemingwayschool.com e o Ambiente Virtual de Aprendizagem (ava.hemingwayschool.com) são operados pela Brazilian Education LLC (759 SW Federal Highway, Suite 304, Stuart, FL 34994, USA • Florida Document # L21000524316) e destinam-se à qualificação profissional e educacional de seus alunos matriculados. Os materiais didáticos, apostilas em PDF e vídeo-aulas possuem direitos autorais reservados à Hemingway School / Brazilian Education LLC. A emissão do Certificado de Conclusão ocorre mediante o cumprimento da trilha pedagógica e aprovação na avaliação final correspondente na plataforma.',
       legalModalPrivacyTitle: 'Política de Privacidade — Hemingway School',
       legalModalPrivacyBody:
-        'A Hemingway School respeita integralmente a sua privacidade e protege os dados cadastrais dos estudantes conforme as melhores práticas de segurança digital. As informações coletadas no momento da matrícula e no uso do AVA são utilizadas exclusivamente para gestão acadêmica, emissão de certificados verificáveis e suporte educacional multilíngue.',
+        'A Hemingway School (Brazilian Education LLC, Stuart, FL, USA) respeita integralmente a sua privacidade e protege os dados cadastrais dos estudantes conforme as melhores práticas de segurança digital. As informações coletadas no momento da matrícula e no uso do AVA são utilizadas exclusivamente para gestão acadêmica, emissão de certificados verificáveis e suporte educacional multilíngue.',
     },
   },
 
@@ -915,7 +922,7 @@ export const translations: Record<Language, TranslationContent> = {
         sampleCourse: 'Hospitality, Leadership & American Service Standards',
         workloadText: 'Workload: 40 Hours • Continuing Professional Education',
         dateLabel: 'Issued in',
-        dateValue: 'Miami, FL • USA',
+        dateValue: 'Stuart, FL • USA',
         verifyCodeLabel: 'Verification Code',
         verifyCodeValue: 'HS-USA-2026-8941',
         directorRole: 'Academic Board • Hemingway School',
@@ -978,14 +985,18 @@ export const translations: Record<Language, TranslationContent> = {
       studentPortalCardDesc:
         'Access the Virtual Learning Environment (LMS) now to continue your lessons, download PDF workbooks, and issue your certificate.',
       studentPortalCardBtn: 'Access Student Portal (LMS)',
-      copyright: '© 2026 Hemingway School (hemingwayschool.com). All rights reserved.',
+      companyEntity: 'BRAZILIAN EDUCATION LLC',
+      companyAddress: '759 SW Federal Highway, Suite 304, Stuart, FL 34994, USA',
+      companyDoc: 'Florida LLC • Document # L21000524316',
+      copyright:
+        '© 2026 Hemingway School — Brazilian Education LLC (Stuart, FL, USA). All rights reserved.',
       madeForCommunity: 'Multilingual Professional Education in the U.S. • PT | EN | ES',
       legalModalTermsTitle: 'Terms of Use — Hemingway School',
       legalModalTermsBody:
-        'Access to the official website hemingwayschool.com and the Virtual Learning Environment (ava.hemingwayschool.com) is intended for the professional and educational qualification of enrolled students. All educational materials, PDF workbooks, and video lessons are copyrighted by Hemingway School. Certificates of Completion are issued upon completing the curriculum and passing the final assessment on the platform.',
+        'The official website hemingwayschool.com and the Virtual Learning Environment (ava.hemingwayschool.com) are operated by Brazilian Education LLC (759 SW Federal Highway, Suite 304, Stuart, FL 34994, USA • Florida Document # L21000524316) and are intended for the professional and educational qualification of enrolled students. All educational materials, PDF workbooks, and video lessons are copyrighted by Hemingway School / Brazilian Education LLC. Certificates of Completion are issued upon completing the curriculum and passing the final assessment on the platform.',
       legalModalPrivacyTitle: 'Privacy Policy — Hemingway School',
       legalModalPrivacyBody:
-        'Hemingway School fully respects your privacy and protects student registration data in accordance with digital security best practices. Information collected during enrollment and LMS usage is used exclusively for academic management, verifiable certificate issuance, and multilingual student support.',
+        'Hemingway School (Brazilian Education LLC, Stuart, FL, USA) fully respects your privacy and protects student registration data in accordance with digital security best practices. Information collected during enrollment and LMS usage is used exclusively for academic management, verifiable certificate issuance, and multilingual student support.',
     },
   },
 
@@ -1315,7 +1326,7 @@ export const translations: Record<Language, TranslationContent> = {
         sampleCourse: 'Hospitality, Leadership & American Service Standards',
         workloadText: 'Carga Horaria: 40 Horas • Modalidad: Educación Profesional Continua',
         dateLabel: 'Emitido en',
-        dateValue: 'Miami, FL • USA',
+        dateValue: 'Stuart, FL • USA',
         verifyCodeLabel: 'Código de Verificación',
         verifyCodeValue: 'HS-USA-2026-8941',
         directorRole: 'Academic Board • Hemingway School',
@@ -1378,14 +1389,18 @@ export const translations: Record<Language, TranslationContent> = {
       studentPortalCardDesc:
         'Acceda ahora al Ambiente Virtual de Aprendizaje (AVA) para continuar sus clases, descargar manuales en PDF y emitir su certificado.',
       studentPortalCardBtn: 'Acceder al Portal del Alumno (AVA)',
-      copyright: '© 2026 Hemingway School (hemingwayschool.com). Todos los derechos reservados.',
+      companyEntity: 'BRAZILIAN EDUCATION LLC',
+      companyAddress: '759 SW Federal Highway, Suite 304, Stuart, FL 34994, USA',
+      companyDoc: 'Florida LLC • Document # L21000524316',
+      copyright:
+        '© 2026 Hemingway School — Brazilian Education LLC (Stuart, FL, USA). Todos los derechos reservados.',
       madeForCommunity: 'Educación Profesional Multilingüe en EE. UU. • PT | EN | ES',
       legalModalTermsTitle: 'Términos de Uso — Hemingway School',
       legalModalTermsBody:
-        'El acceso al portal institucional hemingwayschool.com y al Ambiente Virtual de Aprendizaje (ava.hemingwayschool.com) está destinado a la calificación profesional y educativa de sus alumnos matriculados. Los materiales didácticos, manuales en PDF y videoclases tienen derechos de autor reservados a Hemingway School. La emisión del Certificado de Finalización ocurre mediante el cumplimiento de la ruta pedagógica y la aprobación de la evaluación final en la plataforma.',
+        'El portal institucional hemingwayschool.com y el Ambiente Virtual de Aprendizaje (ava.hemingwayschool.com) son operados por Brazilian Education LLC (759 SW Federal Highway, Suite 304, Stuart, FL 34994, USA • Florida Document # L21000524316) y están destinados a la calificación profesional y educativa de sus alumnos matriculados. Los materiales didácticos, manuales en PDF y videoclases tienen derechos de autor reservados a Hemingway School / Brazilian Education LLC. La emisión del Certificado de Finalización ocurre mediante el cumplimiento de la ruta pedagógica y la aprobación de la evaluación final en la plataforma.',
       legalModalPrivacyTitle: 'Política de Privacidad — Hemingway School',
       legalModalPrivacyBody:
-        'Hemingway School respeta íntegramente su privacidad y protege los datos de registro de los estudiantes conforme a las mejores prácticas de seguridad digital. La información recopilada en el momento de la matrícula y en el uso del AVA se utiliza exclusivamente para la gestión académica, emisión de certificados verificables y soporte educativo multilingüe.',
+        'Hemingway School (Brazilian Education LLC, Stuart, FL, USA) respeta íntegramente su privacidad y protege los datos de registro de los estudiantes conforme a las mejores prácticas de seguridad digital. La información recopilada en el momento de la matrícula y en el uso del AVA se utiliza exclusivamente para la gestión académica, emisión de certificados verificables y soporte educativo multilingüe.',
     },
   },
 }

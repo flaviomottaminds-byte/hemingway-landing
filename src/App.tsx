@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import {
   Award,
   BookOpen,
+  Building2,
   CheckCircle2,
   ChevronDown,
   Clock,
@@ -11,6 +12,7 @@ import {
   GraduationCap,
   HelpCircle,
   Layers,
+  MapPin,
   Menu,
   MessageCircle,
   ShieldCheck,
@@ -1117,8 +1119,23 @@ export function App() {
                 {t.footer.description}
               </p>
               <div className="flex items-center gap-2 text-xs font-bold text-[#D4AF37]">
-                <Globe className="w-4 h-4" />
+                <Globe className="w-4 h-4 shrink-0" />
                 <span>{t.footer.madeForCommunity}</span>
+              </div>
+
+              {/* Dados Oficiais da Empresa nos EUA */}
+              <div className="pt-2 border-t border-white/10 space-y-1.5 text-xs text-slate-300">
+                <div className="flex items-center gap-2 font-extrabold text-white">
+                  <Building2 className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                  <span>{t.footer.companyEntity}</span>
+                </div>
+                <div className="flex items-start gap-2 text-slate-400">
+                  <MapPin className="w-3.5 h-3.5 text-[#D4AF37] shrink-0 mt-0.5" />
+                  <span>{t.footer.companyAddress}</span>
+                </div>
+                <p className="text-[11px] font-mono text-[#F3E5AB]/80 pl-5">
+                  {t.footer.companyDoc}
+                </p>
               </div>
             </div>
 
