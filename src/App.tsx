@@ -27,6 +27,8 @@ import {
   Check,
 } from 'lucide-react'
 import { translations, type Language, type CourseTrack } from './translations/translations'
+import { hemingwayTranslations } from './translations/hemingwayTranslations'
+import { ErnestHemingwayPage } from './components/ErnestHemingwayPage'
 
 const AVA_URL = 'https://ava.hemingwayschool.com'
 
@@ -45,14 +47,52 @@ export function App() {
   const [selectedEnrollTrack, setSelectedEnrollTrack] = useState<CourseTrack | null>(null)
   const [legalModalType, setLegalModalType] = useState<'terms' | 'privacy' | null>(null)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [currentPage, setCurrentPage] = useState<'home' | 'ernest-hemingway'>(() =>
+    window.location.pathname === '/ernest-hemingway' ? 'ernest-hemingway' : 'home',
+  )
 
   const t = translations[lang]
+  const ht = hemingwayTranslations[lang]
 
   useEffect(() => {
     localStorage.setItem('hemingway_landing_lang', lang)
     document.documentElement.lang = lang
-    document.title = t.meta.title
-  }, [lang, t.meta.title])
+    document.title = currentPage === 'ernest-hemingway' ? ht.metaTitle : t.meta.title
+  }, [lang, currentPage, t.meta.title, ht.metaTitle])
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPage(
+        window.location.pathname === '/ernest-hemingway' ? 'ernest-hemingway' : 'home',
+      )
+    }
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
+
+  const navigateToHemingway = () => {
+    if (window.location.pathname !== '/ernest-hemingway') {
+      window.history.pushState({}, '', '/ernest-hemingway')
+    }
+    setCurrentPage('ernest-hemingway')
+    setMobileMenuOpen(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const navigateToHome = (scrollToId?: string) => {
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', scrollToId ? `/#${scrollToId}` : '/')
+    }
+    setCurrentPage('home')
+    setMobileMenuOpen(false)
+    if (scrollToId) {
+      setTimeout(() => {
+        document.getElementById(scrollToId)?.scrollIntoView({ behavior: 'smooth' })
+      }, 60)
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }
 
   useEffect(() => {
     const handleScroll = () => {
@@ -126,7 +166,11 @@ export function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
           {/* Logo Oficial Hemingway School */}
           <a
-            href="#"
+            href="/"
+            onClick={(e) => {
+              e.preventDefault()
+              navigateToHome()
+            }}
             className="flex items-center gap-3 group focus:outline-none shrink-0"
             aria-label="Hemingway School Home"
           >
@@ -148,34 +192,68 @@ export function App() {
           </a>
 
           {/* Links de Navegação Rápida (Desktop) */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5">
             <a
-              href="#sobre"
-              className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-[#D4AF37] hover:bg-white/5 transition-colors"
+              href="/#sobre"
+              onClick={(e) => {
+                e.preventDefault()
+                navigateToHome('sobre')
+              }}
+              className="px-2.5 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-[#D4AF37] hover:bg-white/5 transition-colors"
             >
               {t.header.about}
             </a>
             <a
-              href="#trilhas"
-              className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-[#D4AF37] hover:bg-white/5 transition-colors"
+              href="/ernest-hemingway"
+              onClick={(e) => {
+                e.preventDefault()
+                navigateToHemingway()
+              }}
+              className={`px-2.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
+                currentPage === 'ernest-hemingway'
+                  ? 'text-[#D4AF37] bg-white/10'
+                  : 'text-slate-200 hover:text-[#D4AF37] hover:bg-white/5'
+              }`}
+            >
+              {ht.navLinkLabel}
+            </a>
+            <a
+              href="/#trilhas"
+              onClick={(e) => {
+                e.preventDefault()
+                navigateToHome('trilhas')
+              }}
+              className="px-2.5 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-[#D4AF37] hover:bg-white/5 transition-colors"
             >
               {t.header.tracks}
             </a>
             <a
-              href="#metodologia"
-              className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-[#D4AF37] hover:bg-white/5 transition-colors"
+              href="/#metodologia"
+              onClick={(e) => {
+                e.preventDefault()
+                navigateToHome('metodologia')
+              }}
+              className="px-2.5 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-[#D4AF37] hover:bg-white/5 transition-colors"
             >
               {t.header.methodology}
             </a>
             <a
-              href="#certificacao"
-              className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-[#D4AF37] hover:bg-white/5 transition-colors"
+              href="/#certificacao"
+              onClick={(e) => {
+                e.preventDefault()
+                navigateToHome('certificacao')
+              }}
+              className="px-2.5 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-[#D4AF37] hover:bg-white/5 transition-colors"
             >
               {t.header.certification}
             </a>
             <a
-              href="#faq"
-              className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-[#D4AF37] hover:bg-white/5 transition-colors"
+              href="/#faq"
+              onClick={(e) => {
+                e.preventDefault()
+                navigateToHome('faq')
+              }}
+              className="px-2.5 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-[#D4AF37] hover:bg-white/5 transition-colors"
             >
               {t.header.faq}
             </a>
@@ -236,36 +314,65 @@ export function App() {
         {mobileMenuOpen && (
           <div className="lg:hidden bg-[#0F172A] border-t border-white/10 px-4 pt-3 pb-5 space-y-2 shadow-2xl">
             <a
-              href="#sobre"
-              onClick={() => setMobileMenuOpen(false)}
+              href="/#sobre"
+              onClick={(e) => {
+                e.preventDefault()
+                navigateToHome('sobre')
+              }}
               className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-100 hover:bg-white/5 hover:text-[#D4AF37]"
             >
               {t.header.about}
             </a>
             <a
-              href="#trilhas"
-              onClick={() => setMobileMenuOpen(false)}
+              href="/ernest-hemingway"
+              onClick={(e) => {
+                e.preventDefault()
+                navigateToHemingway()
+              }}
+              className={`block px-3.5 py-2.5 rounded-xl text-sm font-semibold ${
+                currentPage === 'ernest-hemingway'
+                  ? 'bg-white/10 text-[#D4AF37]'
+                  : 'text-slate-100 hover:bg-white/5 hover:text-[#D4AF37]'
+              }`}
+            >
+              {ht.navLinkLabel}
+            </a>
+            <a
+              href="/#trilhas"
+              onClick={(e) => {
+                e.preventDefault()
+                navigateToHome('trilhas')
+              }}
               className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-100 hover:bg-white/5 hover:text-[#D4AF37]"
             >
               {t.header.tracks}
             </a>
             <a
-              href="#metodologia"
-              onClick={() => setMobileMenuOpen(false)}
+              href="/#metodologia"
+              onClick={(e) => {
+                e.preventDefault()
+                navigateToHome('metodologia')
+              }}
               className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-100 hover:bg-white/5 hover:text-[#D4AF37]"
             >
               {t.header.methodology}
             </a>
             <a
-              href="#certificacao"
-              onClick={() => setMobileMenuOpen(false)}
+              href="/#certificacao"
+              onClick={(e) => {
+                e.preventDefault()
+                navigateToHome('certificacao')
+              }}
               className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-100 hover:bg-white/5 hover:text-[#D4AF37]"
             >
               {t.header.certification}
             </a>
             <a
-              href="#faq"
-              onClick={() => setMobileMenuOpen(false)}
+              href="/#faq"
+              onClick={(e) => {
+                e.preventDefault()
+                navigateToHome('faq')
+              }}
               className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-100 hover:bg-white/5 hover:text-[#D4AF37]"
             >
               {t.header.faq}
@@ -286,9 +393,17 @@ export function App() {
         )}
       </header>
 
-      {/* =====================================================================
-          2. HERO SECTION (DOBRA PRINCIPAL DE ALTA CONVERSÃO)
-      ===================================================================== */}
+      {currentPage === 'ernest-hemingway' ? (
+        <ErnestHemingwayPage
+          lang={lang}
+          avaUrl={AVA_URL}
+          onBackHome={navigateToHome}
+        />
+      ) : (
+        <>
+          {/* =====================================================================
+              2. HERO SECTION (DOBRA PRINCIPAL DE ALTA CONVERSÃO)
+          ===================================================================== */}
       <section className="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 bg-[#0F172A] text-white overflow-hidden">
         {/* Efeitos de iluminação institucional */}
         <div
@@ -512,8 +627,8 @@ export function App() {
           </div>
 
           {/* Citação Institucional */}
-          <div className="mt-12 rounded-3xl bg-[#0F172A] text-white p-8 sm:p-10 border border-[#D4AF37]/40 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="space-y-2 max-w-3xl">
+          <div className="mt-12 rounded-3xl bg-[#0F172A] text-white p-8 sm:p-10 border border-[#D4AF37]/40 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
               <p className="font-serif-display italic text-lg sm:text-xl text-[#F3E5AB] leading-relaxed">
                 {t.about.bannerQuote}
               </p>
@@ -521,13 +636,23 @@ export function App() {
                 — {t.about.bannerAuthor}
               </p>
             </div>
-            <a
-              href="#trilhas"
-              className="px-6 py-3.5 rounded-xl text-sm font-extrabold gold-button-primary shrink-0 flex items-center gap-2"
-            >
-              <span>{t.hero.primaryCta}</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={navigateToHemingway}
+                className="px-5 py-3.5 rounded-xl text-sm font-bold bg-white/10 hover:bg-white/15 text-[#F3E5AB] border border-[#D4AF37]/50 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <BookOpen className="w-4 h-4 text-[#D4AF37]" />
+                <span>{ht.aboutBtnLabel}</span>
+              </button>
+              <a
+                href="#trilhas"
+                className="px-6 py-3.5 rounded-xl text-sm font-extrabold gold-button-primary shrink-0 flex items-center justify-center gap-2"
+              >
+                <span>{t.hero.primaryCta}</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -970,6 +1095,8 @@ export function App() {
           </div>
         </div>
       </section>
+        </>
+      )}
 
       {/* =====================================================================
           RODAPÉ INSTITUCIONAL COMPLETO (FOOTER)
@@ -1002,27 +1129,74 @@ export function App() {
               </h4>
               <ul className="space-y-2.5 text-sm">
                 <li>
-                  <a href="#sobre" className="hover:text-[#D4AF37] transition-colors">
+                  <a
+                    href="/#sobre"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      navigateToHome('sobre')
+                    }}
+                    className="hover:text-[#D4AF37] transition-colors"
+                  >
                     {t.header.about}
                   </a>
                 </li>
                 <li>
-                  <a href="#trilhas" className="hover:text-[#D4AF37] transition-colors">
+                  <a
+                    href="/ernest-hemingway"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      navigateToHemingway()
+                    }}
+                    className="hover:text-[#D4AF37] transition-colors"
+                  >
+                    {ht.navLinkLabel}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/#trilhas"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      navigateToHome('trilhas')
+                    }}
+                    className="hover:text-[#D4AF37] transition-colors"
+                  >
                     {t.header.tracks}
                   </a>
                 </li>
                 <li>
-                  <a href="#metodologia" className="hover:text-[#D4AF37] transition-colors">
+                  <a
+                    href="/#metodologia"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      navigateToHome('metodologia')
+                    }}
+                    className="hover:text-[#D4AF37] transition-colors"
+                  >
                     {t.header.methodology}
                   </a>
                 </li>
                 <li>
-                  <a href="#certificacao" className="hover:text-[#D4AF37] transition-colors">
+                  <a
+                    href="/#certificacao"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      navigateToHome('certificacao')
+                    }}
+                    className="hover:text-[#D4AF37] transition-colors"
+                  >
                     {t.header.certification}
                   </a>
                 </li>
                 <li>
-                  <a href="#faq" className="hover:text-[#D4AF37] transition-colors">
+                  <a
+                    href="/#faq"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      navigateToHome('faq')
+                    }}
+                    className="hover:text-[#D4AF37] transition-colors"
+                  >
                     {t.header.faq}
                   </a>
                 </li>
