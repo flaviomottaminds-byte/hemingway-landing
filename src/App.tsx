@@ -3,6 +3,7 @@ import {
   Award,
   BookOpen,
   Building2,
+  CalendarClock,
   CheckCircle2,
   ChevronDown,
   Clock,
@@ -12,6 +13,7 @@ import {
   GraduationCap,
   HelpCircle,
   Layers,
+  Mail,
   MapPin,
   Menu,
   MessageCircle,
@@ -31,6 +33,14 @@ import {
 import { translations, type Language, type CourseTrack } from './translations/translations'
 import { hemingwayTranslations } from './translations/hemingwayTranslations'
 import { ErnestHemingwayPage } from './components/ErnestHemingwayPage'
+import { TrackDetailPage } from './components/TrackDetailPage'
+import {
+  CONTACT_CONFIG,
+  SHOW_TESTIMONIALS,
+  TRACK_SLUGS,
+  getContactHref,
+  getTrackIdByPath,
+} from './config/siteConfig'
 
 const AVA_URL = 'https://ava.hemingwayschool.com'
 
@@ -49,24 +59,56 @@ export function App() {
   const [selectedEnrollTrack, setSelectedEnrollTrack] = useState<CourseTrack | null>(null)
   const [legalModalType, setLegalModalType] = useState<'terms' | 'privacy' | null>(null)
   const [isScrolled, setIsScrolled] = useState(false)
-  const [currentPage, setCurrentPage] = useState<'home' | 'ernest-hemingway'>(() =>
-    window.location.pathname === '/ernest-hemingway' ? 'ernest-hemingway' : 'home',
+  const [currentPage, setCurrentPage] = useState<'home' | 'ernest-hemingway' | 'track'>(() => {
+    const path = window.location.pathname
+    if (path === '/ernest-hemingway') return 'ernest-hemingway'
+    if (getTrackIdByPath(path)) return 'track'
+    return 'home'
+  })
+  const [activeTrackId, setActiveTrackId] = useState<string | null>(() =>
+    getTrackIdByPath(window.location.pathname),
   )
 
   const t = translations[lang]
   const ht = hemingwayTranslations[lang]
+  const activeTrack =
+    activeTrackId ? t.tracksSection.tracks.find((tr) => tr.id === activeTrackId) || null : null
 
   useEffect(() => {
     localStorage.setItem('hemingway_landing_lang', lang)
     document.documentElement.lang = lang
-    document.title = currentPage === 'ernest-hemingway' ? ht.metaTitle : t.meta.title
-  }, [lang, currentPage, t.meta.title, ht.metaTitle])
+
+    let pageTitle = t.meta.title
+    let pageDescription = t.hero.subheadline
+    if (currentPage === 'ernest-hemingway') {
+      pageTitle = ht.metaTitle
+      pageDescription = ht.subtitle
+    } else if (currentPage === 'track' && activeTrack) {
+      pageTitle = activeTrack.seoTitle
+      pageDescription = activeTrack.seoDescription
+    }
+
+    document.title = pageTitle
+    const metaDesc = document.querySelector('meta[name="description"]')
+    if (metaDesc) {
+      metaDesc.setAttribute('content', pageDescription)
+    }
+  }, [lang, currentPage, activeTrack, t.meta.title, t.hero.subheadline, ht.metaTitle, ht.subtitle])
 
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPage(
-        window.location.pathname === '/ernest-hemingway' ? 'ernest-hemingway' : 'home',
-      )
+      const path = window.location.pathname
+      const trackId = getTrackIdByPath(path)
+      if (path === '/ernest-hemingway') {
+        setCurrentPage('ernest-hemingway')
+        setActiveTrackId(null)
+      } else if (trackId) {
+        setCurrentPage('track')
+        setActiveTrackId(trackId)
+      } else {
+        setCurrentPage('home')
+        setActiveTrackId(null)
+      }
     }
     window.addEventListener('popstate', handlePopState)
     return () => window.removeEventListener('popstate', handlePopState)
@@ -77,6 +119,18 @@ export function App() {
       window.history.pushState({}, '', '/ernest-hemingway')
     }
     setCurrentPage('ernest-hemingway')
+    setActiveTrackId(null)
+    setMobileMenuOpen(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const navigateToTrack = (trackId: string) => {
+    const slug = TRACK_SLUGS[trackId]
+    if (slug && window.location.pathname !== slug) {
+      window.history.pushState({}, '', slug)
+    }
+    setActiveTrackId(trackId)
+    setCurrentPage('track')
     setMobileMenuOpen(false)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -86,6 +140,7 @@ export function App() {
       window.history.pushState({}, '', scrollToId ? `/#${scrollToId}` : '/')
     }
     setCurrentPage('home')
+    setActiveTrackId(null)
     setMobileMenuOpen(false)
     if (scrollToId) {
       setTimeout(() => {
@@ -103,11 +158,6 @@ export function App() {
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
-
-  const getWhatsAppUrl = (customText?: string) => {
-    const msg = encodeURIComponent(customText || t.meta.whatsappDefaultMsg)
-    return `https://wa.me/${t.meta.whatsappNumber}?text=${msg}`
-  }
 
   const getTrackIcon = (trackId: string) => {
     switch (trackId) {
@@ -401,6 +451,15 @@ export function App() {
           avaUrl={AVA_URL}
           onBackHome={navigateToHome}
         />
+      ) : currentPage === 'track' && activeTrack ? (
+        <TrackDetailPage
+          lang={lang}
+          track={activeTrack}
+          avaUrl={AVA_URL}
+          onBackToTracks={() => navigateToHome('trilhas')}
+          onEnroll={(track) => setSelectedEnrollTrack(track)}
+          onSelectTrack={navigateToTrack}
+        />
       ) : (
         <>
           {/* =====================================================================
@@ -511,10 +570,10 @@ export function App() {
                         <Award className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
-                        <h4 className="text-xs sm:text-sm font-extrabold text-white truncate">
+                        <h4 className="text-xs sm:text-sm font-extrabold text-white">
                           {t.hero.previewCard.certReadyTitle}
                         </h4>
-                        <p className="text-[11px] text-slate-300 truncate">
+                        <p className="text-[11px] text-slate-300 leading-snug">
                           {t.hero.previewCard.certReadySub}
                         </p>
                       </div>
@@ -628,6 +687,27 @@ export function App() {
             </div>
           </div>
 
+          {/* Lastro Institucional Real: Grupo Estude Mais (25 anos) */}
+          <div className="mt-10 rounded-3xl bg-[#FAF8F2] border-2 border-[#D4AF37]/50 p-7 sm:p-9 flex flex-col md:flex-row items-start md:items-center gap-6 shadow-xs">
+            <div className="w-14 h-14 rounded-2xl bg-[#0F172A] text-[#D4AF37] flex items-center justify-center shrink-0 shadow-md">
+              <Building2 className="w-7 h-7" />
+            </div>
+            <div className="space-y-2">
+              <span className="inline-block text-[11px] font-extrabold uppercase tracking-widest text-[#B89024]">
+                {t.about.heritageBadge}
+              </span>
+              <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+                {t.about.heritageTitle}
+              </h3>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                {t.about.heritageText}
+              </p>
+            </div>
+          </div>
+
+          {/* Seção de Depoimentos mantida oculta até haver alunos reais formados */}
+          {SHOW_TESTIMONIALS && null}
+
           {/* Citação Institucional */}
           <div className="mt-12 rounded-3xl bg-[#0F172A] text-white p-8 sm:p-10 border border-[#D4AF37]/40 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
@@ -696,19 +776,32 @@ export function App() {
                         <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#D4AF37] block">
                           {track.categoryTag}
                         </span>
-                        <h3 className="text-xl sm:text-2xl font-extrabold text-white mt-0.5 leading-snug">
-                          {track.title}
-                        </h3>
+                        <a
+                          href={TRACK_SLUGS[track.id]}
+                          onClick={(e) => {
+                            e.preventDefault()
+                            navigateToTrack(track.id)
+                          }}
+                          className="block group/title"
+                        >
+                          <h3 className="text-xl sm:text-2xl font-extrabold text-white group-hover/title:text-[#F3E5AB] transition-colors mt-0.5 leading-snug">
+                            {track.title}
+                          </h3>
+                        </a>
                       </div>
                     </div>
                   </div>
 
-                  {/* Barra de Metadados Obrigatórios: Carga Horária, Idiomas (PT/EN/ES) e Selo Certificado Incluso */}
+                  {/* Barra de Metadados Obrigatórios: Carga Horária, Módulos, Idiomas e Selo Certificado Incluso */}
                   <div className="bg-[#FAF8F2] px-6 py-3.5 sm:px-8 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs font-bold">
-                    <div className="flex flex-wrap items-center gap-4 text-[#0F172A]">
+                    <div className="flex flex-wrap items-center gap-3.5 text-[#0F172A]">
                       <span className="inline-flex items-center gap-1.5">
                         <Clock className="w-4 h-4 text-[#B89024]" />
                         <span>{track.workload}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <BookOpen className="w-4 h-4 text-[#B89024]" />
+                        <span>{track.modulesCount}</span>
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <Globe className="w-4 h-4 text-[#B89024]" />
@@ -747,10 +840,37 @@ export function App() {
                         </li>
                       ))}
                     </ul>
+
+                    {/* Bloco de Preço, O que está incluído, Acesso e Garantia */}
+                    <div className="rounded-2xl bg-[#FAF8F2] border border-[#D4AF37]/45 p-4 space-y-3">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-2xl font-extrabold text-[#0F172A]">
+                            {t.tracksSection.priceMain}
+                          </span>
+                          <span className="text-xs font-bold text-[#B89024]">
+                            {t.tracksSection.priceInstallments}
+                          </span>
+                        </div>
+                        <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                          <ShieldCheck className="w-3.5 h-3.5" />
+                          <span>{t.tracksSection.guaranteeLabel}</span>
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-semibold text-slate-600 pt-2 border-t border-[#D4AF37]/25">
+                        <span className="inline-flex items-center gap-1">
+                          <CalendarClock className="w-3.5 h-3.5 text-[#B89024]" />
+                          <span>{t.tracksSection.accessLabel}</span>
+                        </span>
+                        <span>• {t.tracksSection.whatsIncludedItems[1]}</span>
+                        <span>• {t.tracksSection.whatsIncludedItems[2]}</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                {/* Rodapé do Card: Botão "Matricular-se Agora" + Botão de Ementa */}
+                {/* Rodapé do Card: Botão "Matricular-se Agora" + Link para Página da Trilha */}
                 <div className="px-6 pb-6 pt-4 sm:px-8 sm:pb-8 border-t border-slate-100 bg-slate-50/60 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                   <button
                     type="button"
@@ -761,14 +881,17 @@ export function App() {
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => setSelectedSyllabusTrack(track)}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold text-[#0F172A] bg-white hover:bg-slate-100 border border-slate-300 transition-colors cursor-pointer"
+                  <a
+                    href={TRACK_SLUGS[track.id]}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      navigateToTrack(track.id)
+                    }}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold text-[#0F172A] bg-white hover:bg-slate-100 border border-slate-300 transition-colors"
                   >
                     <BookOpen className="w-4 h-4 text-[#0F172A]" />
-                    <span>{t.tracksSection.viewSyllabusBtn}</span>
-                  </button>
+                    <span>{t.tracksSection.viewFullTrackBtn}</span>
+                  </a>
                 </div>
               </article>
             ))}
@@ -930,6 +1053,23 @@ export function App() {
             <div className="lg:col-span-7">
               <div className="rounded-3xl bg-[#0F172A] p-3 sm:p-5 shadow-2xl border-2 border-[#D4AF37]">
                 <div className="rounded-2xl bg-[#FAF8F2] border-2 border-[#D4AF37]/70 p-6 sm:p-10 text-center relative overflow-hidden">
+                  {/* Selo visível MODELO / SAMPLE */}
+                  <div
+                    className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-10"
+                    aria-hidden="true"
+                  >
+                    <span className="-rotate-18 text-4xl sm:text-6xl font-black tracking-[0.28em] uppercase text-[#0F172A]/12 border-4 border-[#0F172A]/15 px-8 py-2 rounded-2xl">
+                      {t.certificationSection.certMock.sampleWatermark}
+                    </span>
+                  </div>
+
+                  {/* Badge superior MODELO */}
+                  <div className="absolute top-3 right-3 z-20">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-amber-100 border border-amber-400 text-[#0F172A] text-[10px] font-black tracking-widest uppercase shadow-xs">
+                      {t.certificationSection.certMock.sampleWatermark}
+                    </span>
+                  </div>
+
                   {/* Cantoneiras decorativas */}
                   <div className="flex items-center justify-between border-b-2 border-[#0F172A]/10 pb-5">
                     <div className="flex items-center gap-2.5 text-left">
@@ -1069,29 +1209,37 @@ export function App() {
             })}
           </div>
 
-          {/* Box de Atendimento Direto com Consultor */}
+          {/* Box de Atendimento Direto com a Secretaria */}
           <div className="mt-12 rounded-3xl bg-[#FAF8F2] border border-[#D4AF37]/50 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 text-center sm:text-left">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-md mx-auto sm:mx-0">
-                <MessageCircle className="w-6 h-6" />
+              <div className="w-12 h-12 rounded-2xl bg-[#0F172A] text-[#D4AF37] flex items-center justify-center shrink-0 shadow-md mx-auto sm:mx-0">
+                {CONTACT_CONFIG.channel === 'whatsapp' ? (
+                  <MessageCircle className="w-6 h-6" />
+                ) : (
+                  <Mail className="w-6 h-6" />
+                )}
               </div>
               <div>
                 <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A]">
                   {t.faqSection.stillHaveQuestions}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600">
-                  PT • EN • ES — WhatsApp Direct Support
+                  PT • EN • ES — {CONTACT_CONFIG.email}
                 </p>
               </div>
             </div>
 
             <a
-              href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold transition-colors inline-flex items-center gap-2 shrink-0 shadow-md"
+              href={getContactHref(lang)}
+              target={CONTACT_CONFIG.channel === 'whatsapp' ? '_blank' : undefined}
+              rel={CONTACT_CONFIG.channel === 'whatsapp' ? 'noopener noreferrer' : undefined}
+              className="px-6 py-3.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-[#D4AF37] border border-[#D4AF37]/50 text-sm font-extrabold transition-colors inline-flex items-center gap-2 shrink-0 shadow-md"
             >
-              <MessageCircle className="w-4 h-4" />
+              {CONTACT_CONFIG.channel === 'whatsapp' ? (
+                <MessageCircle className="w-4 h-4" />
+              ) : (
+                <Mail className="w-4 h-4" />
+              )}
               <span>{t.faqSection.talkToAdvisorBtn}</span>
             </a>
           </div>
@@ -1251,12 +1399,16 @@ export function App() {
                 </li>
                 <li>
                   <a
-                    href={getWhatsAppUrl()}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={getContactHref(lang)}
+                    target={CONTACT_CONFIG.channel === 'whatsapp' ? '_blank' : undefined}
+                    rel={CONTACT_CONFIG.channel === 'whatsapp' ? 'noopener noreferrer' : undefined}
                     className="hover:text-[#D4AF37] transition-colors inline-flex items-center gap-1.5"
                   >
-                    <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+                    {CONTACT_CONFIG.channel === 'whatsapp' ? (
+                      <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+                    ) : (
+                      <Mail className="w-3.5 h-3.5 text-[#D4AF37]" />
+                    )}
                     <span>{t.footer.academicSupport}</span>
                   </a>
                 </li>
@@ -1290,8 +1442,8 @@ export function App() {
             </div>
           </div>
 
-          {/* Direitos Autorais e Seletor de Idioma no Rodapé */}
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          {/* Direitos Autorais e Seletor de Idioma no Rodapé (com espaçamento extra para o botão flutuante nunca cobrir texto) */}
+          <div className="pt-8 pb-20 sm:pb-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <p>{t.footer.copyright}</p>
             <div className="flex items-center gap-4">
               <a
@@ -1309,28 +1461,26 @@ export function App() {
       </footer>
 
       {/* =====================================================================
-          BOTÃO FLUTUANTE DE WHATSAPP (CANTO INFERIOR DIREITO)
+          BOTÃO FLUTUANTE DE ATENDIMENTO DA SECRETARIA (COMPACTO, SEM COBRIR CONTEÚDO)
       ===================================================================== */}
-      <div className="fixed bottom-5 right-5 z-40 flex items-center gap-3">
+      <div className="fixed bottom-4 right-4 z-40">
         <a
-          href={getWhatsAppUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={t.whatsappWidget.ariaLabel}
-          className="group flex items-center gap-3 bg-emerald-600 hover:bg-emerald-500 text-white pl-4 pr-5 py-3.5 rounded-full shadow-2xl border-2 border-white/20 transition-all duration-300 hover:scale-105"
+          href={getContactHref(lang)}
+          target={CONTACT_CONFIG.channel === 'whatsapp' ? '_blank' : undefined}
+          rel={CONTACT_CONFIG.channel === 'whatsapp' ? 'noopener noreferrer' : undefined}
+          aria-label={t.contactWidget.ariaLabel}
+          className="group flex items-center gap-2.5 bg-[#0F172A]/95 hover:bg-[#1E293B] backdrop-blur-md text-white pl-3 pr-4 py-2.5 rounded-full shadow-2xl border border-[#D4AF37]/70 transition-all duration-300 hover:scale-105"
         >
-          <div className="relative flex items-center justify-center w-9 h-9 rounded-full bg-white text-emerald-600 shrink-0 shadow-sm">
-            <MessageCircle className="w-5 h-5 fill-emerald-600" />
-            <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#D4AF37] border-2 border-emerald-600" />
+          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-[#D4AF37] text-[#0F172A] shrink-0 shadow-sm">
+            {CONTACT_CONFIG.channel === 'whatsapp' ? (
+              <MessageCircle className="w-4 h-4" />
+            ) : (
+              <Mail className="w-4 h-4" />
+            )}
           </div>
-          <div className="text-left">
-            <span className="block text-[10px] uppercase tracking-wider font-extrabold text-emerald-100 leading-none">
-              {t.whatsappWidget.tooltipTitle}
-            </span>
-            <span className="block text-xs sm:text-sm font-extrabold text-white leading-tight mt-0.5">
-              {t.whatsappWidget.tooltipSub}
-            </span>
-          </div>
+          <span className="text-xs font-extrabold text-[#F3E5AB] whitespace-nowrap">
+            {t.contactWidget.tooltipSub}
+          </span>
         </a>
       </div>
 
@@ -1401,27 +1551,36 @@ export function App() {
                 </a>
               </div>
 
-              {/* Opção 2: Falar com Consultor de Matrículas no WhatsApp */}
-              <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-3">
+              {/* Opção 2: Falar com a Secretaria */}
+              <div className="p-5 rounded-2xl bg-[#FAF8F2] border border-[#D4AF37]/50 space-y-3">
                 <div className="flex items-center gap-2.5">
-                  <MessageCircle className="w-5 h-5 text-emerald-700" />
+                  {CONTACT_CONFIG.channel === 'whatsapp' ? (
+                    <MessageCircle className="w-5 h-5 text-emerald-700" />
+                  ) : (
+                    <Mail className="w-5 h-5 text-[#B89024]" />
+                  )}
                   <h4 className="text-sm font-extrabold text-[#0F172A]">
-                    {t.tracksSection.enrollOptionWhatsappTitle}
+                    {t.tracksSection.enrollOptionContactTitle}
                   </h4>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  {t.tracksSection.enrollOptionWhatsappDesc}
+                  {t.tracksSection.enrollOptionContactDesc}
                 </p>
                 <a
-                  href={getWhatsAppUrl(
-                    `Olá! Quero me matricular na trilha "${selectedEnrollTrack.title}" da Hemingway School.`,
+                  href={getContactHref(
+                    lang,
+                    `Matrícula Hemingway School — ${selectedEnrollTrack.title}`,
                   )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors flex items-center justify-center gap-2"
+                  target={CONTACT_CONFIG.channel === 'whatsapp' ? '_blank' : undefined}
+                  rel={CONTACT_CONFIG.channel === 'whatsapp' ? 'noopener noreferrer' : undefined}
+                  className="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0F172A] hover:bg-[#1E293B] text-[#D4AF37] border border-[#D4AF37]/40 transition-colors flex items-center justify-center gap-2"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>{t.tracksSection.enrollOptionWhatsappBtn}</span>
+                  {CONTACT_CONFIG.channel === 'whatsapp' ? (
+                    <MessageCircle className="w-4 h-4" />
+                  ) : (
+                    <Mail className="w-4 h-4" />
+                  )}
+                  <span>{t.tracksSection.enrollOptionContactBtn}</span>
                 </a>
               </div>
             </div>

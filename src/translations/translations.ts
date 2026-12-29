@@ -2,6 +2,8 @@ export type Language = 'pt' | 'en' | 'es'
 
 export interface CourseTrack {
   id: string
+  seoTitle: string
+  seoDescription: string
   categoryTag: string
   title: string
   subtitle: string
@@ -36,8 +38,6 @@ export interface TranslationContent {
   meta: {
     title: string
     avaUrl: string
-    whatsappNumber: string
-    whatsappDefaultMsg: string
   }
   header: {
     about: string
@@ -87,6 +87,9 @@ export interface TranslationContent {
     eyebrow: string
     title: string
     description: string
+    heritageBadge: string
+    heritageTitle: string
+    heritageText: string
     missionTitle: string
     missionText: string
     visionTitle: string
@@ -104,15 +107,23 @@ export interface TranslationContent {
     includedLabel: string
     workloadLabel: string
     availableInLabel: string
+    priceMain: string
+    priceInstallments: string
+    accessLabel: string
+    guaranteeLabel: string
+    whatsIncludedTitle: string
+    whatsIncludedItems: string[]
+    viewFullTrackBtn: string
+    backToTracksBtn: string
     viewSyllabusBtn: string
     enrollModalTitle: string
     enrollModalSubtitle: string
     enrollOptionAvaTitle: string
     enrollOptionAvaDesc: string
     enrollOptionAvaBtn: string
-    enrollOptionWhatsappTitle: string
-    enrollOptionWhatsappDesc: string
-    enrollOptionWhatsappBtn: string
+    enrollOptionContactTitle: string
+    enrollOptionContactDesc: string
+    enrollOptionContactBtn: string
     syllabusModalTitle: string
     careerOutcomeLabel: string
     closeBtn: string
@@ -149,6 +160,7 @@ export interface TranslationContent {
       verifyCodeValue: string
       directorRole: string
       sealText: string
+      sampleWatermark: string
     }
     ctaPrimary: string
     ctaSecondary: string
@@ -161,7 +173,7 @@ export interface TranslationContent {
     talkToAdvisorBtn: string
     items: FaqItem[]
   }
-  whatsappWidget: {
+  contactWidget: {
     tooltipTitle: string
     tooltipSub: string
     ariaLabel: string
@@ -195,9 +207,6 @@ export const translations: Record<Language, TranslationContent> = {
     meta: {
       title: 'Hemingway School | Qualificação Profissional, Liderança e Adaptação nos EUA',
       avaUrl: 'https://ava.hemingwayschool.com',
-      whatsappNumber: '13055550199',
-      whatsappDefaultMsg:
-        'Olá! Vim pelo site oficial da Hemingway School e gostaria de falar com um consultor de matrículas sobre os cursos.',
     },
     header: {
       about: 'Sobre a Escola',
@@ -220,7 +229,7 @@ export const translations: Record<Language, TranslationContent> = {
       trustItems: {
         languages: '100% em Português, Inglês e Espanhol',
         certificate: 'Certificado Profissional Verificável',
-        liveSupport: 'Plantões Ao Vivo & Suporte no WhatsApp',
+        liveSupport: 'Plantões Ao Vivo & Secretaria Acadêmica',
       },
       stats: {
         studentsValue: '100%',
@@ -241,7 +250,7 @@ export const translations: Record<Language, TranslationContent> = {
         moduleTitle: 'Padrões Americanos de Excelência & Liderança',
         moduleMeta: 'Apostila PDF + Vídeo-aula + Mentoria Multilíngue',
         certReadyTitle: 'Certificado Oficial Incluso',
-        certReadySub: 'Validação digital imediata para currículo e LinkedIn nos EUA',
+        certReadySub: 'Validação digital para currículo e LinkedIn nos EUA',
         avaAccessLabel: 'ava.hemingwayschool.com',
       },
     },
@@ -250,6 +259,10 @@ export const translations: Record<Language, TranslationContent> = {
       title: 'Uma Ponte Sólida Entre o Seu Talento e o Mercado Norte-Americano',
       description:
         'A Hemingway School nasceu com um propósito claro: oferecer educação profissional de excelência, acessível no idioma do aluno, para que profissionais imigrantes alcancem melhores salários, cargos de liderança e segurança jurídica e financeira nos Estados Unidos.',
+      heritageBadge: 'TRADIÇÃO EDUCACIONAL • GRUPO ESTUDE MAIS',
+      heritageTitle: '25 Anos de Experiência em Educação Superior no Brasil, Agora nos EUA',
+      heritageText:
+        'Por trás da Hemingway School (Brazilian Education LLC, registrada na Flórida) está o Grupo Estude Mais, com 25 anos de trajetória sólida na educação superior brasileira — unindo rigor acadêmico, metodologia prática e transparência institucional para servir a comunidade imigrante nos Estados Unidos.',
       missionTitle: 'Nossa Missão nos EUA',
       missionText:
         'Capacitar a comunidade imigrante com conhecimento prático, técnico e comportamental alinhado às exigências reais das empresas norte-americanas.',
@@ -272,6 +285,19 @@ export const translations: Record<Language, TranslationContent> = {
       includedLabel: 'Certificado Incluso',
       workloadLabel: 'Carga Horária',
       availableInLabel: 'Idiomas Disponíveis',
+      priceMain: 'US$ 350',
+      priceInstallments: 'em até 3x no cartão',
+      accessLabel: '12 meses de acesso ao AVA',
+      guaranteeLabel: '7 dias de garantia incondicional',
+      whatsIncludedTitle: 'O que está incluído na matrícula:',
+      whatsIncludedItems: [
+        '12 meses de acesso integral ao Portal do Aluno (AVA)',
+        'Apostilas diagramadas em PDF + Vídeo-aulas em PT, EN e ES',
+        'Plantões ao vivo para dúvidas práticas nos EUA',
+        'Certificado Oficial Verificável incluso após conclusão',
+      ],
+      viewFullTrackBtn: 'Ver Página da Trilha',
+      backToTracksBtn: 'Voltar para Todas as Trilhas',
       viewSyllabusBtn: 'Ver Ementa da Trilha',
       enrollModalTitle: 'Iniciar Matrícula na Hemingway School',
       enrollModalSubtitle:
@@ -280,23 +306,26 @@ export const translations: Record<Language, TranslationContent> = {
       enrollOptionAvaDesc:
         'Crie sua conta ou acesse diretamente a plataforma oficial ava.hemingwayschool.com para iniciar seus estudos imediatamente.',
       enrollOptionAvaBtn: 'Ir para o AVA Agora',
-      enrollOptionWhatsappTitle: 'Atendimento Personalizado via WhatsApp',
-      enrollOptionWhatsappDesc:
-        'Fale com um consultor de matrículas no seu idioma (PT / EN / ES) para tirar dúvidas sobre turmas, bolsas e formas de acesso.',
-      enrollOptionWhatsappBtn: 'Falar com Consultor no WhatsApp',
+      enrollOptionContactTitle: 'Atendimento com a Secretaria Acadêmica',
+      enrollOptionContactDesc:
+        'Envie um e-mail para secretaria@hemingwayschool.com no seu idioma (PT / EN / ES) para tirar dúvidas sobre matrícula, parcelamento em 3x e formas de acesso.',
+      enrollOptionContactBtn: 'Falar com a secretaria',
       syllabusModalTitle: 'Estrutura Curricular da Trilha',
       careerOutcomeLabel: 'Impacto no seu Currículo nos EUA:',
       closeBtn: 'Fechar',
       tracks: [
         {
           id: 'hospitality',
+          seoTitle: 'Hospitality & Excelência em Serviços nos EUA (40h) | Hemingway School',
+          seoDescription:
+            'Domine o padrão americano de hotelaria, gastronomia e atendimento ao cliente em 4 módulos práticos (40h). Estude em PT, EN ou ES por US$ 350 em até 3x.',
           categoryTag: 'HOTELARIA, GASTRONOMIA & ATENDIMENTO',
           title: 'Hospitality & Excelência em Serviços nos EUA',
           subtitle: 'Hotelaria, gastronomia, atendimento ao cliente e padrões americanos.',
           description:
             'Domine o padrão ouro de hospitalidade norte-americana para atuar com destaque em hotéis, resorts, restaurantes de alto padrão, eventos e serviços premium nos Estados Unidos.',
           workload: '40 Horas',
-          modulesCount: '6 Módulos Práticos',
+          modulesCount: '4 Módulos Práticos',
           languagesLabel: 'PT / EN / ES',
           certificateBadge: 'Certificado Incluso',
           highlights: [
@@ -330,13 +359,16 @@ export const translations: Record<Language, TranslationContent> = {
         },
         {
           id: 'leadership',
+          seoTitle: 'Liderança, Gestão de Equipes & Negócios (45h) | Hemingway School',
+          seoDescription:
+            'Formação executiva em liderança multicultural e cultura corporativa americana em 4 módulos (45h). Estude em PT, EN ou ES por US$ 350 em até 3x.',
           categoryTag: 'GESTÃO, CARREIRA & NEGÓCIOS',
           title: 'Liderança, Gestão de Equipes & Negócios',
           subtitle: 'Comunicação executiva, cultura corporativa e gestão multicultural.',
           description:
             'Saia da operação básica e assuma posições de supervisão, gerência ou estruture seu próprio negócio nos EUA compreendendo a fundo a cultura corporativa americana.',
           workload: '45 Horas',
-          modulesCount: '6 Módulos Executivos',
+          modulesCount: '4 Módulos Executivos',
           languagesLabel: 'PT / EN / ES',
           certificateBadge: 'Certificado Incluso',
           highlights: [
@@ -370,13 +402,16 @@ export const translations: Record<Language, TranslationContent> = {
         },
         {
           id: 'integration',
+          seoTitle: 'Integração, Direitos & Vida Prática nos EUA (36h) | Hemingway School',
+          seoDescription:
+            'Documentação, Credit Score, W-2 vs 1099 e direitos trabalhistas nos EUA em 4 módulos essenciais (36h). Estude em PT, EN ou ES por US$ 350 em até 3x.',
           categoryTag: 'CIDADANIA PRÁTICA, FINANÇAS & DIREITOS',
           title: 'Integração, Direitos & Vida Prática nos EUA',
           subtitle: 'Documentação, organização financeira, impostos básicos e adaptação.',
           description:
             'Um guia completo e seguro para construir estabilidade nos Estados Unidos: entenda seus direitos trabalhistas, sistema bancário, construção de Credit Score e obrigações fiscais.',
           workload: '36 Horas',
-          modulesCount: '5 Módulos Essenciais',
+          modulesCount: '4 Módulos Essenciais',
           languagesLabel: 'PT / EN / ES',
           certificateBadge: 'Certificado Incluso',
           highlights: [
@@ -410,13 +445,16 @@ export const translations: Record<Language, TranslationContent> = {
         },
         {
           id: 'english',
+          seoTitle: 'Inglês Profissional Aplicado ao Trabalho (60h) | Hemingway School',
+          seoDescription:
+            'Vocabulário técnico, entrevistas de emprego e conversação profissional nos EUA em 4 módulos aplicados (60h). Estude por US$ 350 em até 3x.',
           categoryTag: 'COMUNICAÇÃO PROFISSIONAL & CARREIRA',
           title: 'Inglês Profissional Aplicado ao Trabalho',
           subtitle: 'Vocabulário técnico e conversação para o dia a dia profissional.',
           description:
             'Aprenda o inglês que realmente importa para o seu trabalho nos EUA: diálogos diretos para entrevistas de emprego, atendimento a clientes, reuniões, segurança e negociação salarial.',
           workload: '60 Horas',
-          modulesCount: '8 Módulos Aplicados',
+          modulesCount: '4 Módulos Aplicados',
           languagesLabel: 'PT / EN / ES',
           certificateBadge: 'Certificado Incluso',
           highlights: [
@@ -474,8 +512,8 @@ export const translations: Record<Language, TranslationContent> = {
           step: 'PILAR 03',
           title: 'Suporte Multilíngue Próximo',
           description:
-            'Atendimento direto via WhatsApp e plantões ao vivo para tirar dúvidas técnicas, acadêmicas e de acesso sempre que precisar.',
-          highlightTag: 'WhatsApp & Plantões',
+            'Atendimento direto com a Secretaria Acadêmica (secretaria@hemingwayschool.com) e plantões ao vivo para tirar dúvidas técnicas, acadêmicas e de acesso.',
+          highlightTag: 'Secretaria & Plantões',
         },
         {
           step: 'PILAR 04',
@@ -523,6 +561,7 @@ export const translations: Record<Language, TranslationContent> = {
         verifyCodeValue: 'HS-USA-2026-8941',
         directorRole: 'Academic Board • Hemingway School',
         sealText: 'VERIFIED USA CERTIFICATE',
+        sampleWatermark: 'MODELO',
       },
       ctaPrimary: 'Escolher Minha Trilha e Certificar-me',
       ctaSecondary: 'Já sou Aluno — Emitir no AVA',
@@ -531,14 +570,14 @@ export const translations: Record<Language, TranslationContent> = {
       eyebrow: 'DÚVIDAS FREQUENTES (FAQ)',
       title: 'Perguntas Frequentes Sobre a Hemingway School',
       subtitle:
-        'Tire suas principais dúvidas sobre matrícula, funcionamento do Portal do Aluno (AVA), suporte via WhatsApp e emissão de certificados.',
+        'Tire suas principais dúvidas sobre matrícula, funcionamento do Portal do Aluno (AVA), atendimento da secretaria e emissão de certificados.',
       stillHaveQuestions: 'Ainda tem alguma dúvida específica sobre sua matrícula?',
-      talkToAdvisorBtn: 'Falar com Consultor no WhatsApp',
+      talkToAdvisorBtn: 'Falar com a secretaria',
       items: [
         {
           question: '1. Como funciona a matrícula e em quanto tempo recebo acesso ao AVA?',
           answer:
-            'O processo é simples e imediato! Ao escolher sua trilha e concluir sua matrícula, suas credenciais de acesso ao Portal do Aluno (https://ava.hemingwayschool.com) são liberadas instantaneamente. Você já pode fazer login pelo celular ou computador e assistir à primeira aula no mesmo minuto.',
+            'O processo é simples e imediato! Ao escolher sua trilha e concluir sua matrícula, suas credenciais de acesso ao Portal do Aluno (https://ava.hemingwayschool.com) são liberadas instantaneamente por 12 meses. Você já pode fazer login pelo celular ou computador e assistir à primeira aula no mesmo minuto.',
         },
         {
           question: '2. Posso realmente estudar em Português ou Espanhol mesmo morando nos EUA?',
@@ -551,9 +590,9 @@ export const translations: Record<Language, TranslationContent> = {
             'Cada módulo conta com vídeo-aulas diretas ao ponto, apostilas diagramadas em PDF (que você pode ler na tela ou baixar) e links de apoio prático. Além disso, realizamos plantões ao vivo periódicos para resolução de dúvidas reais do dia a dia nos EUA.',
         },
         {
-          question: '4. Como funciona o suporte via WhatsApp se eu tiver dúvidas?',
+          question: '4. Como funciona o atendimento da Secretaria se eu tiver dúvidas?',
           answer:
-            'Você nunca estuda sozinho na Hemingway School. Contamos com uma equipe de suporte multilíngue (PT/EN/ES) via WhatsApp para auxiliar tanto em questões técnicas de acesso ao AVA quanto em dúvidas acadêmicas sobre o conteúdo das trilhas e orientações de matrícula.',
+            'Você nunca estuda sozinho na Hemingway School. Nossa equipe multilíngue (PT/EN/ES) atende diretamente pelo e-mail secretaria@hemingwayschool.com para auxiliar em questões técnicas de acesso ao AVA, dúvidas acadêmicas sobre o conteúdo das trilhas e orientações de matrícula.',
         },
         {
           question: '5. O Certificado da Hemingway School é válido para o meu currículo (Resume) nos EUA?',
@@ -562,10 +601,10 @@ export const translations: Record<Language, TranslationContent> = {
         },
       ],
     },
-    whatsappWidget: {
+    contactWidget: {
       tooltipTitle: 'Dúvidas sobre Matrícula?',
-      tooltipSub: 'Fale com um consultor agora',
-      ariaLabel: 'Falar com um consultor de matrículas no WhatsApp',
+      tooltipSub: 'Falar com a secretaria',
+      ariaLabel: 'Falar com a secretaria da Hemingway School por e-mail',
     },
     footer: {
       description:
@@ -576,7 +615,7 @@ export const translations: Record<Language, TranslationContent> = {
       termsOfUse: 'Termos de Uso',
       privacyPolicy: 'Política de Privacidade',
       certificateValidation: 'Certificação Verificável',
-      academicSupport: 'Consultor de Matrículas (WhatsApp)',
+      academicSupport: 'Falar com a secretaria (E-mail)',
       studentPortalCardTitle: 'Já é aluno da Hemingway School?',
       studentPortalCardDesc:
         'Acesse agora o Ambiente Virtual de Aprendizagem (AVA) para continuar suas aulas, baixar apostilas e emitir seu certificado.',
@@ -600,9 +639,6 @@ export const translations: Record<Language, TranslationContent> = {
     meta: {
       title: 'Hemingway School | Professional Qualification, Leadership & U.S. Adaptation',
       avaUrl: 'https://ava.hemingwayschool.com',
-      whatsappNumber: '13055550199',
-      whatsappDefaultMsg:
-        'Hello! I visited the official Hemingway School website and would like to speak with an enrollment advisor about the courses.',
     },
     header: {
       about: 'About the School',
@@ -625,7 +661,7 @@ export const translations: Record<Language, TranslationContent> = {
       trustItems: {
         languages: '100% in Portuguese, English & Spanish',
         certificate: 'Verifiable Professional Certificate',
-        liveSupport: 'Live Sessions & WhatsApp Support',
+        liveSupport: 'Live Sessions & Admissions Support',
       },
       stats: {
         studentsValue: '100%',
@@ -645,7 +681,7 @@ export const translations: Record<Language, TranslationContent> = {
         moduleTitle: 'American Service Excellence & Leadership Standards',
         moduleMeta: 'PDF Workbook + Video Lesson + Multilingual Support',
         certReadyTitle: 'Official Certificate Included',
-        certReadySub: 'Instant digital validation for your U.S. Resume & LinkedIn',
+        certReadySub: 'Digital validation for your U.S. Resume & LinkedIn',
         avaAccessLabel: 'ava.hemingwayschool.com',
       },
     },
@@ -654,6 +690,10 @@ export const translations: Record<Language, TranslationContent> = {
       title: 'A Solid Bridge Between Your Talent and the American Job Market',
       description:
         'Hemingway School was founded with a clear mission: to deliver high-standard professional education in the student’s own language, empowering immigrant professionals to achieve better pay, leadership roles, and financial & legal confidence in the United States.',
+      heritageBadge: 'EDUCATIONAL HERITAGE • GRUPO ESTUDE MAIS',
+      heritageTitle: '25 Years of Higher Education Experience in Brazil, Now in the U.S.',
+      heritageText:
+        'Behind Hemingway School (Brazilian Education LLC, registered in Florida) is Grupo Estude Mais, bringing 25 years of higher education leadership in Brazil—combining academic rigor, practical methodology, and institutional transparency for the immigrant community in the United States.',
       missionTitle: 'Our Mission in the U.S.',
       missionText:
         'Empower the immigrant community with practical, technical, and leadership skills aligned with the real expectations of American companies.',
@@ -676,6 +716,19 @@ export const translations: Record<Language, TranslationContent> = {
       includedLabel: 'Certificate Included',
       workloadLabel: 'Workload',
       availableInLabel: 'Available Languages',
+      priceMain: 'US$ 350',
+      priceInstallments: 'or 3x card installments',
+      accessLabel: '12 months LMS access',
+      guaranteeLabel: '7-day unconditional guarantee',
+      whatsIncludedTitle: 'Included with your enrollment:',
+      whatsIncludedItems: [
+        '12 months full access to the Student Portal (LMS)',
+        'Formatted PDF workbooks + Video lessons in PT, EN & ES',
+        'Live Q&A sessions for real-world U.S. workplace questions',
+        'Verifiable Official Certificate included upon completion',
+      ],
+      viewFullTrackBtn: 'View Track Page',
+      backToTracksBtn: 'Back to All Tracks',
       viewSyllabusBtn: 'View Track Syllabus',
       enrollModalTitle: 'Start Your Enrollment at Hemingway School',
       enrollModalSubtitle:
@@ -684,23 +737,26 @@ export const translations: Record<Language, TranslationContent> = {
       enrollOptionAvaDesc:
         'Create your account or log in directly to the official platform ava.hemingwayschool.com to begin your studies right away.',
       enrollOptionAvaBtn: 'Go to Student Portal Now',
-      enrollOptionWhatsappTitle: 'Personalized Assistance via WhatsApp',
-      enrollOptionWhatsappDesc:
-        'Speak with an enrollment advisor in your preferred language (PT / EN / ES) for questions about classes, schedules, and access.',
-      enrollOptionWhatsappBtn: 'Chat with an Advisor on WhatsApp',
+      enrollOptionContactTitle: 'Admissions Office Support',
+      enrollOptionContactDesc:
+        'Send an email to secretaria@hemingwayschool.com in your preferred language (PT / EN / ES) for questions about enrollment, 3x installments, and access.',
+      enrollOptionContactBtn: 'Contact Admissions Office',
       syllabusModalTitle: 'Track Curriculum & Syllabus',
       careerOutcomeLabel: 'Impact on Your U.S. Resume:',
       closeBtn: 'Close',
       tracks: [
         {
           id: 'hospitality',
+          seoTitle: 'Hospitality & Service Excellence in the U.S. (40h) | Hemingway School',
+          seoDescription:
+            'Master American hospitality, hotel operations, and dining service standards in 4 practical modules (40h). Study in PT, EN, or ES for US$ 350 in 3x.',
           categoryTag: 'HOSPITALITY, DINING & CUSTOMER CARE',
           title: 'Hospitality & Service Excellence in the U.S.',
           subtitle: 'Hotels, restaurants, customer service, and American service standards.',
           description:
             'Master the gold standard of North American hospitality to stand out in hotels, resorts, fine dining restaurants, events, and premium customer service roles across the United States.',
           workload: '40 Hours',
-          modulesCount: '6 Practical Modules',
+          modulesCount: '4 Practical Modules',
           languagesLabel: 'PT / EN / ES',
           certificateBadge: 'Certificate Included',
           highlights: [
@@ -734,13 +790,16 @@ export const translations: Record<Language, TranslationContent> = {
         },
         {
           id: 'leadership',
+          seoTitle: 'Leadership, Team Management & Business (45h) | Hemingway School',
+          seoDescription:
+            'Executive training in multicultural leadership and U.S. corporate culture across 4 modules (45h). Study in PT, EN, or ES for US$ 350 in 3x.',
           categoryTag: 'MANAGEMENT, CAREER & BUSINESS',
           title: 'Leadership, Team Management & Business',
           subtitle: 'Executive communication, corporate culture, and multicultural management.',
           description:
             'Step up from entry-level operations into supervisory or management positions—or structure your own U.S. business—by mastering American corporate culture.',
           workload: '45 Hours',
-          modulesCount: '6 Executive Modules',
+          modulesCount: '4 Executive Modules',
           languagesLabel: 'PT / EN / ES',
           certificateBadge: 'Certificate Included',
           highlights: [
@@ -774,13 +833,16 @@ export const translations: Record<Language, TranslationContent> = {
         },
         {
           id: 'integration',
+          seoTitle: 'Integration, Rights & Practical Life in the U.S. (36h) | Hemingway School',
+          seoDescription:
+            'Documentation, Credit Score building, W-2 vs 1099, and workplace rights in the U.S. across 4 essential modules (36h). US$ 350 in 3x.',
           categoryTag: 'PRACTICAL LIFE, FINANCE & RIGHTS',
           title: 'Integration, Rights & Practical Life in the U.S.',
           subtitle: 'Documentation, financial organization, basic taxes, and adaptation.',
           description:
             'A comprehensive and reliable guide to building stability in the United States: understand your workplace rights, banking system, Credit Score building, and tax basics.',
           workload: '36 Hours',
-          modulesCount: '5 Essential Modules',
+          modulesCount: '4 Essential Modules',
           languagesLabel: 'PT / EN / ES',
           certificateBadge: 'Certificate Included',
           highlights: [
@@ -814,13 +876,16 @@ export const translations: Record<Language, TranslationContent> = {
         },
         {
           id: 'english',
+          seoTitle: 'Professional English Applied to Work (60h) | Hemingway School',
+          seoDescription:
+            'Workplace vocabulary, U.S. job interviews, and professional conversation across 4 applied modules (60h). US$ 350 in 3x.',
           categoryTag: 'WORKPLACE COMMUNICATION & CAREER',
           title: 'Professional English Applied to Work',
           subtitle: 'Technical vocabulary and conversation for everyday professional life.',
           description:
             'Learn the English that truly matters on the job in the U.S.: practical dialogues for job interviews, customer service, team meetings, workplace safety, and salary negotiation.',
           workload: '60 Hours',
-          modulesCount: '8 Applied Modules',
+          modulesCount: '4 Applied Modules',
           languagesLabel: 'PT / EN / ES',
           certificateBadge: 'Certificate Included',
           highlights: [
@@ -878,8 +943,8 @@ export const translations: Record<Language, TranslationContent> = {
           step: 'PILLAR 03',
           title: 'Close Multilingual Support',
           description:
-            'Direct assistance via WhatsApp and live sessions to answer technical, academic, and enrollment questions whenever you need.',
-          highlightTag: 'WhatsApp & Live Q&A',
+            'Direct assistance from our Admissions Office (secretaria@hemingwayschool.com) and live sessions to answer technical, academic, and enrollment questions.',
+          highlightTag: 'Admissions & Live Q&A',
         },
         {
           step: 'PILLAR 04',
@@ -927,6 +992,7 @@ export const translations: Record<Language, TranslationContent> = {
         verifyCodeValue: 'HS-USA-2026-8941',
         directorRole: 'Academic Board • Hemingway School',
         sealText: 'VERIFIED USA CERTIFICATE',
+        sampleWatermark: 'SAMPLE',
       },
       ctaPrimary: 'Choose My Track & Get Certified',
       ctaSecondary: 'Already a Student — Issue in LMS',
@@ -935,14 +1001,14 @@ export const translations: Record<Language, TranslationContent> = {
       eyebrow: 'FREQUENTLY ASKED QUESTIONS (FAQ)',
       title: 'Common Questions About Hemingway School',
       subtitle:
-        'Find clear answers about enrollment, immediate access to the Student Portal (LMS), WhatsApp support, and professional certificates.',
+        'Find clear answers about enrollment, immediate access to the Student Portal (LMS), Admissions Office support, and professional certificates.',
       stillHaveQuestions: 'Still have a specific question about your enrollment?',
-      talkToAdvisorBtn: 'Chat with an Advisor on WhatsApp',
+      talkToAdvisorBtn: 'Contact Admissions Office',
       items: [
         {
           question: '1. How does enrollment work and how soon do I get access to the LMS?',
           answer:
-            'The process is simple and immediate! Once you select your track and complete your registration, your login credentials for the Student Portal (https://ava.hemingwayschool.com) are activated right away. You can log in on your phone or computer and start your first lesson within minutes.',
+            'The process is simple and immediate! Once you select your track and complete your registration, your login credentials for the Student Portal (https://ava.hemingwayschool.com) are activated right away for 12 months. You can log in on your phone or computer and start your first lesson within minutes.',
         },
         {
           question: '2. Can I really study in Portuguese or Spanish while living in the U.S.?',
@@ -955,9 +1021,9 @@ export const translations: Record<Language, TranslationContent> = {
             'Every module includes concise video lessons, professionally formatted PDF workbooks (which you can read online or download), and practical resource links. We also host periodic live sessions to answer real-world questions about working and living in the U.S.',
         },
         {
-          question: '4. How does WhatsApp support work if I need help?',
+          question: '4. How does Admissions Office support work if I need help?',
           answer:
-            'You never study alone at Hemingway School. Our multilingual support team (PT/EN/ES) is available directly on WhatsApp to assist you with technical platform access, academic questions about your lessons, and enrollment guidance.',
+            'You never study alone at Hemingway School. Our multilingual team (PT/EN/ES) is available directly at secretaria@hemingwayschool.com to assist you with technical platform access, academic questions about your lessons, and enrollment guidance.',
         },
         {
           question: '5. Is the Hemingway School Certificate valid for my U.S. Resume?',
@@ -966,10 +1032,10 @@ export const translations: Record<Language, TranslationContent> = {
         },
       ],
     },
-    whatsappWidget: {
+    contactWidget: {
       tooltipTitle: 'Questions about Enrollment?',
-      tooltipSub: 'Chat with an advisor now',
-      ariaLabel: 'Chat with an enrollment advisor on WhatsApp',
+      tooltipSub: 'Contact Admissions Office',
+      ariaLabel: 'Contact Hemingway School Admissions Office via email',
     },
     footer: {
       description:
@@ -980,7 +1046,7 @@ export const translations: Record<Language, TranslationContent> = {
       termsOfUse: 'Terms of Use',
       privacyPolicy: 'Privacy Policy',
       certificateValidation: 'Verifiable Certification',
-      academicSupport: 'Enrollment Advisor (WhatsApp)',
+      academicSupport: 'Contact Admissions (Email)',
       studentPortalCardTitle: 'Already a Hemingway School student?',
       studentPortalCardDesc:
         'Access the Virtual Learning Environment (LMS) now to continue your lessons, download PDF workbooks, and issue your certificate.',
@@ -1004,9 +1070,6 @@ export const translations: Record<Language, TranslationContent> = {
     meta: {
       title: 'Hemingway School | Calificación Profesional, Liderazgo y Adaptación en EE. UU.',
       avaUrl: 'https://ava.hemingwayschool.com',
-      whatsappNumber: '13055550199',
-      whatsappDefaultMsg:
-        '¡Hola! Vengo del sitio web oficial de Hemingway School y me gustaría hablar con un asesor de matrículas sobre los cursos.',
     },
     header: {
       about: 'Sobre la Escuela',
@@ -1029,7 +1092,7 @@ export const translations: Record<Language, TranslationContent> = {
       trustItems: {
         languages: '100% en Portugués, Inglés y Español',
         certificate: 'Certificado Profesional Verificable',
-        liveSupport: 'Sesiones en Vivo y Soporte por WhatsApp',
+        liveSupport: 'Sesiones en Vivo y Secretaría Académica',
       },
       stats: {
         studentsValue: '100%',
@@ -1049,7 +1112,7 @@ export const translations: Record<Language, TranslationContent> = {
         moduleTitle: 'Estándares Americanos de Excelencia y Liderazgo',
         moduleMeta: 'Manual PDF + Videoclase + Mentoría Multilingüe',
         certReadyTitle: 'Certificado Oficial Incluido',
-        certReadySub: 'Validación digital inmediata para su Resume y LinkedIn en EE. UU.',
+        certReadySub: 'Validación digital para su Resume y LinkedIn en EE. UU.',
         avaAccessLabel: 'ava.hemingwayschool.com',
       },
     },
@@ -1058,6 +1121,10 @@ export const translations: Record<Language, TranslationContent> = {
       title: 'Un Puente Sólido Entre Su Talento y el Mercado Norteamericano',
       description:
         'Hemingway School nació con un propósito claro: ofrecer educación profesional de excelencia, accesible en el propio idioma del estudiante, para que los profesionales inmigrantes alcancen mejores ingresos, cargos de liderazgo y seguridad jurídica y financiera en los Estados Unidos.',
+      heritageBadge: 'TRADICIÓN EDUCATIVA • GRUPO ESTUDE MAIS',
+      heritageTitle: '25 Años de Experiencia en Educación Superior en Brasil, Ahora en EE. UU.',
+      heritageText:
+        'Detrás de Hemingway School (Brazilian Education LLC, registrada en Florida) está el Grupo Estude Mais, con 25 años de sólida trayectoria en la educación superior brasileña, uniendo rigor académico, metodología práctica y transparencia institucional para servir a la comunidad inmigrante en Estados Unidos.',
       missionTitle: 'Nuestra Misión en EE. UU.',
       missionText:
         'Capacitar a la comunidad inmigrante con conocimientos prácticos, técnicos y de liderazgo alineados con las exigencias reales de las empresas estadounidenses.',
@@ -1080,6 +1147,19 @@ export const translations: Record<Language, TranslationContent> = {
       includedLabel: 'Certificado Incluido',
       workloadLabel: 'Carga Horaria',
       availableInLabel: 'Idiomas Disponibles',
+      priceMain: 'US$ 350',
+      priceInstallments: 'en hasta 3x con tarjeta',
+      accessLabel: '12 meses de acceso al AVA',
+      guaranteeLabel: '7 días de garantía incondicional',
+      whatsIncludedTitle: 'Qué incluye su matrícula:',
+      whatsIncludedItems: [
+        '12 meses de acceso total al Portal del Alumno (AVA)',
+        'Manuales diagramados en PDF + Videoclases en PT, EN y ES',
+        'Sesiones en vivo para dudas prácticas en EE. UU.',
+        'Certificado Oficial Verificable incluido al finalizar',
+      ],
+      viewFullTrackBtn: 'Ver Página de la Ruta',
+      backToTracksBtn: 'Volver a Todas las Rutas',
       viewSyllabusBtn: 'Ver Plan de Estudios',
       enrollModalTitle: 'Iniciar Matrícula en Hemingway School',
       enrollModalSubtitle:
@@ -1088,23 +1168,26 @@ export const translations: Record<Language, TranslationContent> = {
       enrollOptionAvaDesc:
         'Cree su cuenta o ingrese directamente a la plataforma oficial ava.hemingwayschool.com para comenzar sus estudios de inmediato.',
       enrollOptionAvaBtn: 'Ir al AVA Ahora',
-      enrollOptionWhatsappTitle: 'Atención Personalizada vía WhatsApp',
-      enrollOptionWhatsappDesc:
-        'Hable con un asesor de matrículas en su idioma (PT / EN / ES) para resolver dudas sobre grupos, becas y formas de acceso.',
-      enrollOptionWhatsappBtn: 'Hablar con Asesor por WhatsApp',
+      enrollOptionContactTitle: 'Atención de la Secretaría Académica',
+      enrollOptionContactDesc:
+        'Envíe un correo a secretaria@hemingwayschool.com en su idioma (PT / EN / ES) para resolver dudas sobre matrícula, pago en 3x y formas de acceso.',
+      enrollOptionContactBtn: 'Hablar con Secretaría',
       syllabusModalTitle: 'Estructura Curricular de la Ruta',
       careerOutcomeLabel: 'Impacto en su Currículum (Resume) en EE. UU.:',
       closeBtn: 'Cerrar',
       tracks: [
         {
           id: 'hospitality',
+          seoTitle: 'Hospitality y Excelencia en Servicios en EE. UU. (40h) | Hemingway School',
+          seoDescription:
+            'Domine los estándares americanos de hotelería, gastronomía y atención al cliente en 4 módulos prácticos (40h). Estudie en PT, EN o ES por US$ 350 en 3x.',
           categoryTag: 'HOTELERÍA, GASTRONOMÍA Y ATENCIÓN AL CLIENTE',
           title: 'Hospitality y Excelencia en Servicios en EE. UU.',
           subtitle: 'Hotelería, gastronomía, atención al cliente y estándares americanos.',
           description:
             'Domine el estándar de oro de la hospitalidad norteamericana para destacarse en hoteles, resorts, restaurantes de alto nivel, eventos y servicios premium en los Estados Unidos.',
           workload: '40 Horas',
-          modulesCount: '6 Módulos Prácticos',
+          modulesCount: '4 Módulos Prácticos',
           languagesLabel: 'PT / EN / ES',
           certificateBadge: 'Certificado Incluido',
           highlights: [
@@ -1138,13 +1221,16 @@ export const translations: Record<Language, TranslationContent> = {
         },
         {
           id: 'leadership',
+          seoTitle: 'Liderazgo, Gestión de Equipos y Negocios (45h) | Hemingway School',
+          seoDescription:
+            'Formación ejecutiva en liderazgo multicultural y cultura corporativa americana en 4 módulos (45h). Estudie en PT, EN o ES por US$ 350 en 3x.',
           categoryTag: 'GESTIÓN, CARRERA Y NEGOCIOS',
           title: 'Liderazgo, Gestión de Equipos y Negocios',
           subtitle: 'Comunicación ejecutiva, cultura corporativa y gestión multicultural.',
           description:
             'Salga de la operación básica y asuma posiciones de supervisión, gerencia o estructure su propio negocio en EE. UU. comprendiendo a fondo la cultura corporativa estadounidense.',
           workload: '45 Horas',
-          modulesCount: '6 Módulos Ejecutivos',
+          modulesCount: '4 Módulos Ejecutivos',
           languagesLabel: 'PT / EN / ES',
           certificateBadge: 'Certificado Incluido',
           highlights: [
@@ -1178,13 +1264,16 @@ export const translations: Record<Language, TranslationContent> = {
         },
         {
           id: 'integration',
+          seoTitle: 'Integración, Derechos y Vida Práctica en EE. UU. (36h) | Hemingway School',
+          seoDescription:
+            'Documentación, Credit Score, W-2 vs 1099 y derechos laborales en EE. UU. en 4 módulos esenciales (36h). Estudie en PT, EN o ES por US$ 350 en 3x.',
           categoryTag: 'VIDA PRÁCTICA, FINANZAS Y DERECHOS',
           title: 'Integración, Derechos y Vida Práctica en EE. UU.',
           subtitle: 'Documentación, organización financiera, impuestos básicos y adaptación.',
           description:
             'Una guía completa y segura para construir estabilidad en los Estados Unidos: comprenda sus derechos laborales, sistema bancario, construcción de Credit Score y obligaciones fiscales.',
           workload: '36 Horas',
-          modulesCount: '5 Módulos Esenciales',
+          modulesCount: '4 Módulos Esenciales',
           languagesLabel: 'PT / EN / ES',
           certificateBadge: 'Certificado Incluido',
           highlights: [
@@ -1218,13 +1307,16 @@ export const translations: Record<Language, TranslationContent> = {
         },
         {
           id: 'english',
+          seoTitle: 'Inglés Profesional Aplicado al Trabajo (60h) | Hemingway School',
+          seoDescription:
+            'Vocabulario técnico, entrevistas laborales y conversación profesional en EE. UU. en 4 módulos aplicados (60h). US$ 350 en 3x.',
           categoryTag: 'COMUNICACIÓN PROFESIONAL Y CARRERA',
           title: 'Inglés Profesional Aplicado al Trabajo',
           subtitle: 'Vocabulario técnico y conversación para el día a día profesional.',
           description:
             'Aprenda el inglés que realmente importa para su trabajo en EE. UU.: diálogos directos para entrevistas laborales, atención al cliente, reuniones, seguridad y negociación salarial.',
           workload: '60 Horas',
-          modulesCount: '8 Módulos Aplicados',
+          modulesCount: '4 Módulos Aplicados',
           languagesLabel: 'PT / EN / ES',
           certificateBadge: 'Certificado Incluido',
           highlights: [
@@ -1282,8 +1374,8 @@ export const translations: Record<Language, TranslationContent> = {
           step: 'PILAR 03',
           title: 'Soporte Multilingüe Cercano',
           description:
-            'Atención directa vía WhatsApp y sesiones en vivo para resolver dudas técnicas, académicas y de acceso siempre que lo necesite.',
-          highlightTag: 'WhatsApp y Tutorías',
+            'Atención directa de la Secretaría Académica (secretaria@hemingwayschool.com) y sesiones en vivo para resolver dudas técnicas, académicas y de acceso.',
+          highlightTag: 'Secretaría y Tutorías',
         },
         {
           step: 'PILAR 04',
@@ -1331,6 +1423,7 @@ export const translations: Record<Language, TranslationContent> = {
         verifyCodeValue: 'HS-USA-2026-8941',
         directorRole: 'Academic Board • Hemingway School',
         sealText: 'VERIFIED USA CERTIFICATE',
+        sampleWatermark: 'MODELO',
       },
       ctaPrimary: 'Elegir Mi Ruta y Certificarme',
       ctaSecondary: 'Ya soy Alumno — Emitir en el AVA',
@@ -1339,14 +1432,14 @@ export const translations: Record<Language, TranslationContent> = {
       eyebrow: 'PREGUNTAS FRECUENTES (FAQ)',
       title: 'Preguntas Frecuentes Sobre Hemingway School',
       subtitle:
-        'Resuelva sus principales dudas sobre matrícula, acceso inmediato al Portal del Alumno (AVA), soporte por WhatsApp y certificados.',
+        'Resuelva sus principales dudas sobre matrícula, acceso inmediato al Portal del Alumno (AVA), atención de la secretaría y certificados.',
       stillHaveQuestions: '¿Todavía tiene alguna pregunta específica sobre su matrícula?',
-      talkToAdvisorBtn: 'Hablar con Asesor por WhatsApp',
+      talkToAdvisorBtn: 'Hablar con Secretaría',
       items: [
         {
           question: '1. ¿Cómo funciona la matrícula y en cuánto tiempo recibo acceso al AVA?',
           answer:
-            '¡El proceso es simple e inmediato! Al elegir su ruta y completar su inscripción, sus credenciales de acceso al Portal del Alumno (https://ava.hemingwayschool.com) se liberan al instante. Puede iniciar sesión desde su celular o computadora y ver la primera clase en el mismo minuto.',
+            '¡El proceso es simple e inmediato! Al elegir su ruta y completar su inscripción, sus credenciales de acceso al Portal del Alumno (https://ava.hemingwayschool.com) se liberan al instante por 12 meses. Puede iniciar sesión desde su celular o computadora y ver la primera clase en el mismo minuto.',
         },
         {
           question: '2. ¿Realmente puedo estudiar en Portugués o Español viviendo en EE. UU.?',
@@ -1359,9 +1452,9 @@ export const translations: Record<Language, TranslationContent> = {
             'Cada módulo incluye videoclases directas al grano, manuales diagramados en PDF (que puede leer en pantalla o descargar) y enlaces de apoyo práctico. Además, realizamos sesiones en vivo periódicas para resolver dudas reales del día a día en EE. UU.',
         },
         {
-          question: '4. ¿Cómo funciona el soporte vía WhatsApp si tengo dudas?',
+          question: '4. ¿Cómo funciona la atención de la Secretaría si tengo dudas?',
           answer:
-            'En Hemingway School usted nunca estudia solo. Contamos con un equipo de soporte multilingüe (PT/EN/ES) por WhatsApp para ayudarle tanto en cuestiones técnicas de acceso al AVA como en dudas académicas sobre el contenido de las rutas y orientación de matrícula.',
+            'En Hemingway School usted nunca estudia solo. Nuestro equipo multilingüe (PT/EN/ES) atiende directamente en secretaria@hemingwayschool.com para ayudarle tanto en cuestiones técnicas de acceso al AVA como en dudas académicas sobre el contenido de las rutas y orientación de matrícula.',
         },
         {
           question: '5. ¿El Certificado de Hemingway School es válido para mi currículum (Resume) en EE. UU.?',
@@ -1370,10 +1463,10 @@ export const translations: Record<Language, TranslationContent> = {
         },
       ],
     },
-    whatsappWidget: {
+    contactWidget: {
       tooltipTitle: '¿Dudas sobre Matrícula?',
-      tooltipSub: 'Hable con un asesor ahora',
-      ariaLabel: 'Hablar con un asesor de matrículas en WhatsApp',
+      tooltipSub: 'Hablar con Secretaría',
+      ariaLabel: 'Hablar con la secretaría de Hemingway School por correo electrónico',
     },
     footer: {
       description:
@@ -1384,7 +1477,7 @@ export const translations: Record<Language, TranslationContent> = {
       termsOfUse: 'Términos de Uso',
       privacyPolicy: 'Política de Privacidad',
       certificateValidation: 'Certificación Verificable',
-      academicSupport: 'Asesor de Matrículas (WhatsApp)',
+      academicSupport: 'Hablar con Secretaría (Correo)',
       studentPortalCardTitle: '¿Ya es alumno de Hemingway School?',
       studentPortalCardDesc:
         'Acceda ahora al Ambiente Virtual de Aprendizaje (AVA) para continuar sus clases, descargar manuales en PDF y emitir su certificado.',
