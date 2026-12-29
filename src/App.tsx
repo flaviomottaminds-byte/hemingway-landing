@@ -16,7 +16,7 @@ import {
   Mail,
   MapPin,
   Menu,
-  MessageCircle,
+  Phone,
   ShieldCheck,
   Sparkles,
   Star,
@@ -38,7 +38,8 @@ import {
   CONTACT_CONFIG,
   SHOW_TESTIMONIALS,
   TRACK_SLUGS,
-  getContactHref,
+  getEmailHref,
+  getPhoneHref,
   getTrackIdByPath,
 } from './config/siteConfig'
 
@@ -181,7 +182,7 @@ export function App() {
       case 1:
         return <FileText className="w-6 h-6 text-[#D4AF37]" />
       case 2:
-        return <MessageCircle className="w-6 h-6 text-[#D4AF37]" />
+        return <Phone className="w-6 h-6 text-[#D4AF37]" />
       default:
         return <Award className="w-6 h-6 text-[#D4AF37]" />
     }
@@ -1210,38 +1211,37 @@ export function App() {
           </div>
 
           {/* Box de Atendimento Direto com a Secretaria */}
-          <div className="mt-12 rounded-3xl bg-[#FAF8F2] border border-[#D4AF37]/50 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-12 rounded-3xl bg-[#FAF8F2] border border-[#D4AF37]/50 p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 text-center sm:text-left">
               <div className="w-12 h-12 rounded-2xl bg-[#0F172A] text-[#D4AF37] flex items-center justify-center shrink-0 shadow-md mx-auto sm:mx-0">
-                {CONTACT_CONFIG.channel === 'whatsapp' ? (
-                  <MessageCircle className="w-6 h-6" />
-                ) : (
-                  <Mail className="w-6 h-6" />
-                )}
+                <Phone className="w-6 h-6" />
               </div>
               <div>
                 <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A]">
                   {t.faqSection.stillHaveQuestions}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600">
-                  PT • EN • ES — {CONTACT_CONFIG.email}
+                  PT • EN • ES — {CONTACT_CONFIG.phoneDisplay} • {CONTACT_CONFIG.email}
                 </p>
               </div>
             </div>
 
-            <a
-              href={getContactHref(lang)}
-              target={CONTACT_CONFIG.channel === 'whatsapp' ? '_blank' : undefined}
-              rel={CONTACT_CONFIG.channel === 'whatsapp' ? 'noopener noreferrer' : undefined}
-              className="px-6 py-3.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-[#D4AF37] border border-[#D4AF37]/50 text-sm font-extrabold transition-colors inline-flex items-center gap-2 shrink-0 shadow-md"
-            >
-              {CONTACT_CONFIG.channel === 'whatsapp' ? (
-                <MessageCircle className="w-4 h-4" />
-              ) : (
-                <Mail className="w-4 h-4" />
-              )}
-              <span>{t.faqSection.talkToAdvisorBtn}</span>
-            </a>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0 w-full lg:w-auto">
+              <a
+                href={getPhoneHref()}
+                className="px-5 py-3.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-[#D4AF37] border border-[#D4AF37]/50 text-sm font-extrabold transition-colors inline-flex items-center justify-center gap-2 shadow-md"
+              >
+                <Phone className="w-4 h-4" />
+                <span>{t.faqSection.talkToAdvisorBtn}</span>
+              </a>
+              <a
+                href={getEmailHref(lang)}
+                className="px-5 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-[#0F172A] border border-slate-300 text-sm font-extrabold transition-colors inline-flex items-center justify-center gap-2"
+              >
+                <Mail className="w-4 h-4 text-[#B89024]" />
+                <span>{t.faqSection.emailSupportBtn}</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -1399,16 +1399,19 @@ export function App() {
                 </li>
                 <li>
                   <a
-                    href={getContactHref(lang)}
-                    target={CONTACT_CONFIG.channel === 'whatsapp' ? '_blank' : undefined}
-                    rel={CONTACT_CONFIG.channel === 'whatsapp' ? 'noopener noreferrer' : undefined}
+                    href={getPhoneHref()}
+                    className="hover:text-[#D4AF37] transition-colors inline-flex items-center gap-1.5 font-semibold text-white"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                    <span>{t.footer.phoneSupport}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getEmailHref(lang)}
                     className="hover:text-[#D4AF37] transition-colors inline-flex items-center gap-1.5"
                   >
-                    {CONTACT_CONFIG.channel === 'whatsapp' ? (
-                      <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
-                    ) : (
-                      <Mail className="w-3.5 h-3.5 text-[#D4AF37]" />
-                    )}
+                    <Mail className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
                     <span>{t.footer.academicSupport}</span>
                   </a>
                 </li>
@@ -1461,26 +1464,24 @@ export function App() {
       </footer>
 
       {/* =====================================================================
-          BOTÃO FLUTUANTE DE ATENDIMENTO DA SECRETARIA (COMPACTO, SEM COBRIR CONTEÚDO)
+          BOTÃO FLUTUANTE DE ATENDIMENTO DA SECRETARIA (LIGAÇÃO + E-MAIL, COMPACTO)
       ===================================================================== */}
-      <div className="fixed bottom-4 right-4 z-40">
+      <div className="fixed bottom-4 right-4 z-40 flex items-center gap-1.5 bg-[#0F172A]/95 backdrop-blur-md p-1.5 rounded-full shadow-2xl border border-[#D4AF37]/70">
         <a
-          href={getContactHref(lang)}
-          target={CONTACT_CONFIG.channel === 'whatsapp' ? '_blank' : undefined}
-          rel={CONTACT_CONFIG.channel === 'whatsapp' ? 'noopener noreferrer' : undefined}
-          aria-label={t.contactWidget.ariaLabel}
-          className="group flex items-center gap-2.5 bg-[#0F172A]/95 hover:bg-[#1E293B] backdrop-blur-md text-white pl-3 pr-4 py-2.5 rounded-full shadow-2xl border border-[#D4AF37]/70 transition-all duration-300 hover:scale-105"
+          href={getPhoneHref()}
+          aria-label={t.contactWidget.callAriaLabel}
+          className="flex items-center gap-2 bg-[#D4AF37] hover:bg-[#E2C15A] text-[#0F172A] pl-3 pr-3.5 py-2 rounded-full text-xs font-extrabold transition-colors whitespace-nowrap"
         >
-          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-[#D4AF37] text-[#0F172A] shrink-0 shadow-sm">
-            {CONTACT_CONFIG.channel === 'whatsapp' ? (
-              <MessageCircle className="w-4 h-4" />
-            ) : (
-              <Mail className="w-4 h-4" />
-            )}
-          </div>
-          <span className="text-xs font-extrabold text-[#F3E5AB] whitespace-nowrap">
-            {t.contactWidget.tooltipSub}
-          </span>
+          <Phone className="w-3.5 h-3.5 shrink-0" />
+          <span>{t.contactWidget.callLabel}</span>
+        </a>
+        <a
+          href={getEmailHref(lang)}
+          aria-label={t.contactWidget.emailAriaLabel}
+          className="flex items-center gap-1.5 text-[#F3E5AB] hover:text-white hover:bg-white/10 px-3 py-2 rounded-full text-xs font-bold transition-colors whitespace-nowrap"
+        >
+          <Mail className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+          <span className="hidden sm:inline">{t.contactWidget.emailLabel}</span>
         </a>
       </div>
 
@@ -1551,14 +1552,10 @@ export function App() {
                 </a>
               </div>
 
-              {/* Opção 2: Falar com a Secretaria */}
+              {/* Opção 2: Falar com a Secretaria (Ligação/SMS ou E-mail) */}
               <div className="p-5 rounded-2xl bg-[#FAF8F2] border border-[#D4AF37]/50 space-y-3">
                 <div className="flex items-center gap-2.5">
-                  {CONTACT_CONFIG.channel === 'whatsapp' ? (
-                    <MessageCircle className="w-5 h-5 text-emerald-700" />
-                  ) : (
-                    <Mail className="w-5 h-5 text-[#B89024]" />
-                  )}
+                  <Phone className="w-5 h-5 text-[#B89024]" />
                   <h4 className="text-sm font-extrabold text-[#0F172A]">
                     {t.tracksSection.enrollOptionContactTitle}
                   </h4>
@@ -1566,22 +1563,25 @@ export function App() {
                 <p className="text-xs text-slate-600 leading-relaxed">
                   {t.tracksSection.enrollOptionContactDesc}
                 </p>
-                <a
-                  href={getContactHref(
-                    lang,
-                    `Matrícula Hemingway School — ${selectedEnrollTrack.title}`,
-                  )}
-                  target={CONTACT_CONFIG.channel === 'whatsapp' ? '_blank' : undefined}
-                  rel={CONTACT_CONFIG.channel === 'whatsapp' ? 'noopener noreferrer' : undefined}
-                  className="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0F172A] hover:bg-[#1E293B] text-[#D4AF37] border border-[#D4AF37]/40 transition-colors flex items-center justify-center gap-2"
-                >
-                  {CONTACT_CONFIG.channel === 'whatsapp' ? (
-                    <MessageCircle className="w-4 h-4" />
-                  ) : (
-                    <Mail className="w-4 h-4" />
-                  )}
-                  <span>{t.tracksSection.enrollOptionContactBtn}</span>
-                </a>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <a
+                    href={getPhoneHref()}
+                    className="py-3 px-4 rounded-xl text-xs font-extrabold bg-[#0F172A] hover:bg-[#1E293B] text-[#D4AF37] border border-[#D4AF37]/40 transition-colors flex items-center justify-center gap-2"
+                  >
+                    <Phone className="w-4 h-4 shrink-0" />
+                    <span>{t.tracksSection.enrollOptionContactBtn}</span>
+                  </a>
+                  <a
+                    href={getEmailHref(
+                      lang,
+                      `Matrícula Hemingway School — ${selectedEnrollTrack.title}`,
+                    )}
+                    className="py-3 px-4 rounded-xl text-xs font-extrabold bg-white hover:bg-slate-100 text-[#0F172A] border border-slate-300 transition-colors flex items-center justify-center gap-2"
+                  >
+                    <Mail className="w-4 h-4 text-[#B89024] shrink-0" />
+                    <span>{t.tracksSection.enrollOptionEmailBtn}</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>

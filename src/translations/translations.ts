@@ -107,6 +107,7 @@ export interface TranslationContent {
     includedLabel: string
     workloadLabel: string
     availableInLabel: string
+    tuitionLabel: string
     priceMain: string
     priceInstallments: string
     accessLabel: string
@@ -124,6 +125,7 @@ export interface TranslationContent {
     enrollOptionContactTitle: string
     enrollOptionContactDesc: string
     enrollOptionContactBtn: string
+    enrollOptionEmailBtn: string
     syllabusModalTitle: string
     careerOutcomeLabel: string
     closeBtn: string
@@ -171,12 +173,14 @@ export interface TranslationContent {
     subtitle: string
     stillHaveQuestions: string
     talkToAdvisorBtn: string
+    emailSupportBtn: string
     items: FaqItem[]
   }
   contactWidget: {
-    tooltipTitle: string
-    tooltipSub: string
-    ariaLabel: string
+    callLabel: string
+    callAriaLabel: string
+    emailLabel: string
+    emailAriaLabel: string
   }
   footer: {
     description: string
@@ -186,6 +190,7 @@ export interface TranslationContent {
     termsOfUse: string
     privacyPolicy: string
     certificateValidation: string
+    phoneSupport: string
     academicSupport: string
     studentPortalCardTitle: string
     studentPortalCardDesc: string
@@ -285,6 +290,7 @@ export const translations: Record<Language, TranslationContent> = {
       includedLabel: 'Certificado Incluso',
       workloadLabel: 'Carga Horária',
       availableInLabel: 'Idiomas Disponíveis',
+      tuitionLabel: 'Investimento',
       priceMain: 'US$ 350',
       priceInstallments: 'em até 3x no cartão',
       accessLabel: '12 meses de acesso ao AVA',
@@ -308,8 +314,9 @@ export const translations: Record<Language, TranslationContent> = {
       enrollOptionAvaBtn: 'Ir para o AVA Agora',
       enrollOptionContactTitle: 'Atendimento com a Secretaria Acadêmica',
       enrollOptionContactDesc:
-        'Envie um e-mail para secretaria@hemingwayschool.com no seu idioma (PT / EN / ES) para tirar dúvidas sobre matrícula, parcelamento em 3x e formas de acesso.',
-      enrollOptionContactBtn: 'Falar com a secretaria',
+        'Ligue ou envie SMS para +1 (786) 347-8765, ou escreva para secretaria@hemingwayschool.com (PT / EN / ES), para tirar dúvidas sobre matrícula e parcelamento em 3x.',
+      enrollOptionContactBtn: 'Ligar: +1 (786) 347-8765',
+      enrollOptionEmailBtn: 'Enviar E-mail para Secretaria',
       syllabusModalTitle: 'Estrutura Curricular da Trilha',
       careerOutcomeLabel: 'Impacto no seu Currículo nos EUA:',
       closeBtn: 'Fechar',
@@ -512,8 +519,8 @@ export const translations: Record<Language, TranslationContent> = {
           step: 'PILAR 03',
           title: 'Suporte Multilíngue Próximo',
           description:
-            'Atendimento direto com a Secretaria Acadêmica (secretaria@hemingwayschool.com) e plantões ao vivo para tirar dúvidas técnicas, acadêmicas e de acesso.',
-          highlightTag: 'Secretaria & Plantões',
+            'Atendimento direto da Secretaria Acadêmica pelo telefone +1 (786) 347-8765 (ligação e SMS), e-mail secretaria@hemingwayschool.com e plantões ao vivo.',
+          highlightTag: 'Telefone EUA, E-mail & Plantões',
         },
         {
           step: 'PILAR 04',
@@ -572,7 +579,8 @@ export const translations: Record<Language, TranslationContent> = {
       subtitle:
         'Tire suas principais dúvidas sobre matrícula, funcionamento do Portal do Aluno (AVA), atendimento da secretaria e emissão de certificados.',
       stillHaveQuestions: 'Ainda tem alguma dúvida específica sobre sua matrícula?',
-      talkToAdvisorBtn: 'Falar com a secretaria',
+      talkToAdvisorBtn: 'Ligar: +1 (786) 347-8765',
+      emailSupportBtn: 'Enviar E-mail',
       items: [
         {
           question: '1. Como funciona a matrícula e em quanto tempo recebo acesso ao AVA?',
@@ -592,7 +600,7 @@ export const translations: Record<Language, TranslationContent> = {
         {
           question: '4. Como funciona o atendimento da Secretaria se eu tiver dúvidas?',
           answer:
-            'Você nunca estuda sozinho na Hemingway School. Nossa equipe multilíngue (PT/EN/ES) atende diretamente pelo e-mail secretaria@hemingwayschool.com para auxiliar em questões técnicas de acesso ao AVA, dúvidas acadêmicas sobre o conteúdo das trilhas e orientações de matrícula.',
+            'Você nunca estuda sozinho na Hemingway School. Nossa equipe multilíngue (PT/EN/ES) atende pelo telefone oficial dos EUA +1 (786) 347-8765 (ligação e SMS) e pelo e-mail secretaria@hemingwayschool.com para auxiliar em acesso ao AVA, dúvidas acadêmicas e orientações de matrícula.',
         },
         {
           question: '5. O Certificado da Hemingway School é válido para o meu currículo (Resume) nos EUA?',
@@ -602,9 +610,10 @@ export const translations: Record<Language, TranslationContent> = {
       ],
     },
     contactWidget: {
-      tooltipTitle: 'Dúvidas sobre Matrícula?',
-      tooltipSub: 'Falar com a secretaria',
-      ariaLabel: 'Falar com a secretaria da Hemingway School por e-mail',
+      callLabel: '+1 (786) 347-8765',
+      callAriaLabel: 'Ligar para a secretaria da Hemingway School no +1 (786) 347-8765',
+      emailLabel: 'E-mail',
+      emailAriaLabel: 'Enviar e-mail para secretaria@hemingwayschool.com',
     },
     footer: {
       description:
@@ -615,7 +624,8 @@ export const translations: Record<Language, TranslationContent> = {
       termsOfUse: 'Termos de Uso',
       privacyPolicy: 'Política de Privacidade',
       certificateValidation: 'Certificação Verificável',
-      academicSupport: 'Falar com a secretaria (E-mail)',
+      phoneSupport: '+1 (786) 347-8765 (Ligação / SMS)',
+      academicSupport: 'secretaria@hemingwayschool.com',
       studentPortalCardTitle: 'Já é aluno da Hemingway School?',
       studentPortalCardDesc:
         'Acesse agora o Ambiente Virtual de Aprendizagem (AVA) para continuar suas aulas, baixar apostilas e emitir seu certificado.',
@@ -716,6 +726,7 @@ export const translations: Record<Language, TranslationContent> = {
       includedLabel: 'Certificate Included',
       workloadLabel: 'Workload',
       availableInLabel: 'Available Languages',
+      tuitionLabel: 'Tuition',
       priceMain: 'US$ 350',
       priceInstallments: 'or 3x card installments',
       accessLabel: '12 months LMS access',
@@ -739,8 +750,9 @@ export const translations: Record<Language, TranslationContent> = {
       enrollOptionAvaBtn: 'Go to Student Portal Now',
       enrollOptionContactTitle: 'Admissions Office Support',
       enrollOptionContactDesc:
-        'Send an email to secretaria@hemingwayschool.com in your preferred language (PT / EN / ES) for questions about enrollment, 3x installments, and access.',
-      enrollOptionContactBtn: 'Contact Admissions Office',
+        'Call or text +1 (786) 347-8765, or email secretaria@hemingwayschool.com (PT / EN / ES), for questions about enrollment and 3x installments.',
+      enrollOptionContactBtn: 'Call: +1 (786) 347-8765',
+      enrollOptionEmailBtn: 'Email Admissions Office',
       syllabusModalTitle: 'Track Curriculum & Syllabus',
       careerOutcomeLabel: 'Impact on Your U.S. Resume:',
       closeBtn: 'Close',
@@ -943,8 +955,8 @@ export const translations: Record<Language, TranslationContent> = {
           step: 'PILLAR 03',
           title: 'Close Multilingual Support',
           description:
-            'Direct assistance from our Admissions Office (secretaria@hemingwayschool.com) and live sessions to answer technical, academic, and enrollment questions.',
-          highlightTag: 'Admissions & Live Q&A',
+            'Direct assistance from our Admissions Office at +1 (786) 347-8765 (call & SMS), email secretaria@hemingwayschool.com, and live Q&A sessions.',
+          highlightTag: 'U.S. Phone, Email & Live Q&A',
         },
         {
           step: 'PILLAR 04',
@@ -1003,7 +1015,8 @@ export const translations: Record<Language, TranslationContent> = {
       subtitle:
         'Find clear answers about enrollment, immediate access to the Student Portal (LMS), Admissions Office support, and professional certificates.',
       stillHaveQuestions: 'Still have a specific question about your enrollment?',
-      talkToAdvisorBtn: 'Contact Admissions Office',
+      talkToAdvisorBtn: 'Call: +1 (786) 347-8765',
+      emailSupportBtn: 'Send Email',
       items: [
         {
           question: '1. How does enrollment work and how soon do I get access to the LMS?',
@@ -1023,7 +1036,7 @@ export const translations: Record<Language, TranslationContent> = {
         {
           question: '4. How does Admissions Office support work if I need help?',
           answer:
-            'You never study alone at Hemingway School. Our multilingual team (PT/EN/ES) is available directly at secretaria@hemingwayschool.com to assist you with technical platform access, academic questions about your lessons, and enrollment guidance.',
+            'You never study alone at Hemingway School. Our multilingual team (PT/EN/ES) is available on our official U.S. phone line +1 (786) 347-8765 (call & SMS) and by email at secretaria@hemingwayschool.com to assist with LMS access, academic questions, and enrollment guidance.',
         },
         {
           question: '5. Is the Hemingway School Certificate valid for my U.S. Resume?',
@@ -1033,9 +1046,10 @@ export const translations: Record<Language, TranslationContent> = {
       ],
     },
     contactWidget: {
-      tooltipTitle: 'Questions about Enrollment?',
-      tooltipSub: 'Contact Admissions Office',
-      ariaLabel: 'Contact Hemingway School Admissions Office via email',
+      callLabel: '+1 (786) 347-8765',
+      callAriaLabel: 'Call Hemingway School Admissions Office at +1 (786) 347-8765',
+      emailLabel: 'Email',
+      emailAriaLabel: 'Send email to secretaria@hemingwayschool.com',
     },
     footer: {
       description:
@@ -1046,7 +1060,8 @@ export const translations: Record<Language, TranslationContent> = {
       termsOfUse: 'Terms of Use',
       privacyPolicy: 'Privacy Policy',
       certificateValidation: 'Verifiable Certification',
-      academicSupport: 'Contact Admissions (Email)',
+      phoneSupport: '+1 (786) 347-8765 (Call / SMS)',
+      academicSupport: 'secretaria@hemingwayschool.com',
       studentPortalCardTitle: 'Already a Hemingway School student?',
       studentPortalCardDesc:
         'Access the Virtual Learning Environment (LMS) now to continue your lessons, download PDF workbooks, and issue your certificate.',
@@ -1147,6 +1162,7 @@ export const translations: Record<Language, TranslationContent> = {
       includedLabel: 'Certificado Incluido',
       workloadLabel: 'Carga Horaria',
       availableInLabel: 'Idiomas Disponibles',
+      tuitionLabel: 'Inversión',
       priceMain: 'US$ 350',
       priceInstallments: 'en hasta 3x con tarjeta',
       accessLabel: '12 meses de acceso al AVA',
@@ -1170,8 +1186,9 @@ export const translations: Record<Language, TranslationContent> = {
       enrollOptionAvaBtn: 'Ir al AVA Ahora',
       enrollOptionContactTitle: 'Atención de la Secretaría Académica',
       enrollOptionContactDesc:
-        'Envíe un correo a secretaria@hemingwayschool.com en su idioma (PT / EN / ES) para resolver dudas sobre matrícula, pago en 3x y formas de acceso.',
-      enrollOptionContactBtn: 'Hablar con Secretaría',
+        'Llame o envíe SMS al +1 (786) 347-8765, o escriba a secretaria@hemingwayschool.com (PT / EN / ES), para resolver dudas sobre matrícula y pago en 3x.',
+      enrollOptionContactBtn: 'Llamar: +1 (786) 347-8765',
+      enrollOptionEmailBtn: 'Enviar Correo a Secretaría',
       syllabusModalTitle: 'Estructura Curricular de la Ruta',
       careerOutcomeLabel: 'Impacto en su Currículum (Resume) en EE. UU.:',
       closeBtn: 'Cerrar',
@@ -1374,8 +1391,8 @@ export const translations: Record<Language, TranslationContent> = {
           step: 'PILAR 03',
           title: 'Soporte Multilingüe Cercano',
           description:
-            'Atención directa de la Secretaría Académica (secretaria@hemingwayschool.com) y sesiones en vivo para resolver dudas técnicas, académicas y de acceso.',
-          highlightTag: 'Secretaría y Tutorías',
+            'Atención directa de la Secretaría Académica en el teléfono +1 (786) 347-8765 (llamada y SMS), correo secretaria@hemingwayschool.com y sesiones en vivo.',
+          highlightTag: 'Teléfono EE. UU., Correo y Tutorías',
         },
         {
           step: 'PILAR 04',
@@ -1434,7 +1451,8 @@ export const translations: Record<Language, TranslationContent> = {
       subtitle:
         'Resuelva sus principales dudas sobre matrícula, acceso inmediato al Portal del Alumno (AVA), atención de la secretaría y certificados.',
       stillHaveQuestions: '¿Todavía tiene alguna pregunta específica sobre su matrícula?',
-      talkToAdvisorBtn: 'Hablar con Secretaría',
+      talkToAdvisorBtn: 'Llamar: +1 (786) 347-8765',
+      emailSupportBtn: 'Enviar Correo',
       items: [
         {
           question: '1. ¿Cómo funciona la matrícula y en cuánto tiempo recibo acceso al AVA?',
@@ -1454,7 +1472,7 @@ export const translations: Record<Language, TranslationContent> = {
         {
           question: '4. ¿Cómo funciona la atención de la Secretaría si tengo dudas?',
           answer:
-            'En Hemingway School usted nunca estudia solo. Nuestro equipo multilingüe (PT/EN/ES) atiende directamente en secretaria@hemingwayschool.com para ayudarle tanto en cuestiones técnicas de acceso al AVA como en dudas académicas sobre el contenido de las rutas y orientación de matrícula.',
+            'En Hemingway School usted nunca estudia solo. Nuestro equipo multilingüe (PT/EN/ES) atiende en nuestra línea oficial en EE. UU. +1 (786) 347-8765 (llamada y SMS) y por correo en secretaria@hemingwayschool.com para ayudarle con acceso al AVA, dudas académicas y matrícula.',
         },
         {
           question: '5. ¿El Certificado de Hemingway School es válido para mi currículum (Resume) en EE. UU.?',
@@ -1464,9 +1482,10 @@ export const translations: Record<Language, TranslationContent> = {
       ],
     },
     contactWidget: {
-      tooltipTitle: '¿Dudas sobre Matrícula?',
-      tooltipSub: 'Hablar con Secretaría',
-      ariaLabel: 'Hablar con la secretaría de Hemingway School por correo electrónico',
+      callLabel: '+1 (786) 347-8765',
+      callAriaLabel: 'Llamar a la secretaría de Hemingway School al +1 (786) 347-8765',
+      emailLabel: 'Correo',
+      emailAriaLabel: 'Enviar correo a secretaria@hemingwayschool.com',
     },
     footer: {
       description:
@@ -1477,7 +1496,8 @@ export const translations: Record<Language, TranslationContent> = {
       termsOfUse: 'Términos de Uso',
       privacyPolicy: 'Política de Privacidad',
       certificateValidation: 'Certificación Verificable',
-      academicSupport: 'Hablar con Secretaría (Correo)',
+      phoneSupport: '+1 (786) 347-8765 (Llamada / SMS)',
+      academicSupport: 'secretaria@hemingwayschool.com',
       studentPortalCardTitle: '¿Ya es alumno de Hemingway School?',
       studentPortalCardDesc:
         'Acceda ahora al Ambiente Virtual de Aprendizaje (AVA) para continuar sus clases, descargar manuales en PDF y emitir su certificado.',

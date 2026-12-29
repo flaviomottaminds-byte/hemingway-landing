@@ -11,13 +11,12 @@ import {
   Globe,
   GraduationCap,
   Mail,
-  MessageCircle,
+  Phone,
   ShieldCheck,
 } from 'lucide-react'
 import {
-  CONTACT_CONFIG,
-  OFFER_CONFIG,
-  getContactHref,
+  getEmailHref,
+  getPhoneHref,
 } from '../config/siteConfig'
 import {
   translations,
@@ -46,7 +45,8 @@ export function TrackDetailPage({
   const ts = t.tracksSection
   const otherTracks = ts.tracks.filter((item) => item.id !== track.id)
 
-  const contactHref = getContactHref(
+  const phoneHref = getPhoneHref()
+  const emailHref = getEmailHref(
     lang,
     `Secretaria Hemingway School — Informações sobre ${track.title}`,
   )
@@ -123,13 +123,13 @@ export function TrackDetailPage({
                 <div className="flex items-baseline justify-between gap-4 pb-5 border-b border-white/10">
                   <div>
                     <span className="text-xs font-extrabold uppercase tracking-wider text-[#D4AF37] block">
-                      US$ {OFFER_CONFIG.priceUsd}
+                      {ts.tuitionLabel}
                     </span>
                     <div className="text-3xl sm:text-4xl font-extrabold text-white mt-0.5">
                       {ts.priceMain}
                     </div>
                     <p className="text-xs sm:text-sm text-[#F3E5AB] font-semibold mt-1">
-                      {ts.priceInstallments} ({OFFER_CONFIG.installmentsCount}x)
+                      {ts.priceInstallments}
                     </p>
                   </div>
 
@@ -174,19 +174,22 @@ export function TrackDetailPage({
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
-                  <a
-                    href={contactHref}
-                    target={CONTACT_CONFIG.channel === 'whatsapp' ? '_blank' : undefined}
-                    rel={CONTACT_CONFIG.channel === 'whatsapp' ? 'noopener noreferrer' : undefined}
-                    className="w-full py-3.5 px-5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 hover:bg-white/10 text-white border border-white/20 flex items-center justify-center gap-2 transition-colors"
-                  >
-                    {CONTACT_CONFIG.channel === 'whatsapp' ? (
-                      <MessageCircle className="w-4 h-4 text-emerald-400" />
-                    ) : (
-                      <Mail className="w-4 h-4 text-[#D4AF37]" />
-                    )}
-                    <span>{ts.enrollOptionContactBtn}</span>
-                  </a>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a
+                      href={phoneHref}
+                      className="py-3 px-4 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 text-white border border-[#D4AF37]/40 flex items-center justify-center gap-2 transition-colors"
+                    >
+                      <Phone className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                      <span>{ts.enrollOptionContactBtn}</span>
+                    </a>
+                    <a
+                      href={emailHref}
+                      className="py-3 px-4 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/20 flex items-center justify-center gap-2 transition-colors"
+                    >
+                      <Mail className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                      <span>{ts.enrollOptionEmailBtn}</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

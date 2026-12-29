@@ -1,17 +1,19 @@
 import type { Language } from '../translations/translations'
 
-export type ContactChannel = 'email' | 'whatsapp'
+export type ContactChannel = 'phone' | 'email' | 'whatsapp'
 
 /**
  * Configuração centralizada de contato da Hemingway School.
- * Para ativar o WhatsApp quando o número definitivo dos EUA estiver pronto:
- * 1. Altere `channel` para `'whatsapp'`
- * 2. Preencha `whatsappNumber` apenas com dígitos (ex: '17725550100')
+ * Canal principal: linha oficial nos EUA (+1 (786) 347-8765 via Quo — ligação e SMS).
+ * Canal secundário: e-mail da secretaria (secretaria@hemingwayschool.com).
+ * Nota: este número ainda não está no WhatsApp — NÃO gerar links wa.me para ele.
  */
 export const CONTACT_CONFIG = {
-  channel: 'email' as ContactChannel,
+  channel: 'phone' as ContactChannel,
+  phoneDisplay: '+1 (786) 347-8765',
+  phoneE164: '+17863478765',
   email: 'secretaria@hemingwayschool.com',
-  whatsappNumber: '', // Preencher quando o número definitivo dos EUA for ativado
+  whatsappNumber: '',
 }
 
 /**
@@ -46,22 +48,16 @@ export function getTrackIdByPath(pathname: string): string | null {
   return null
 }
 
-export function getContactHref(lang: Language, customSubjectOrMessage?: string): string {
-  if (CONTACT_CONFIG.channel === 'whatsapp' && CONTACT_CONFIG.whatsappNumber) {
-    const defaultMsgs: Record<Language, string> = {
-      pt: 'Olá! Gostaria de falar com a secretaria da Hemingway School sobre as trilhas.',
-      en: 'Hello! I would like to contact the Hemingway School admissions office about the tracks.',
-      es: '¡Hola! Me gustaría hablar con la secretaría de Hemingway School sobre las rutas.',
-    }
-    const text = encodeURIComponent(customSubjectOrMessage || defaultMsgs[lang])
-    return `https://wa.me/${CONTACT_CONFIG.whatsappNumber}?text=${text}`
-  }
+export function getPhoneHref(): string {
+  return `tel:${CONTACT_CONFIG.phoneE164}`
+}
 
+export function getEmailHref(lang: Language, customSubject?: string): string {
   const defaultSubjects: Record<Language, string> = {
     pt: 'Atendimento Hemingway School — Informações sobre Matrícula',
     en: 'Hemingway School Inquiry — Enrollment Information',
     es: 'Atención Hemingway School — Información sobre Matrícula',
   }
-  const subject = encodeURIComponent(customSubjectOrMessage || defaultSubjects[lang])
+  const subject = encodeURIComponent(customSubject || defaultSubjects[lang])
   return `mailto:${CONTACT_CONFIG.email}?subject=${subject}`
 }
