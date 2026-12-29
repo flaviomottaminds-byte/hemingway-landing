@@ -110,6 +110,9 @@ export interface TranslationContent {
     tuitionLabel: string
     priceMain: string
     priceInstallments: string
+    priceSummary: string
+    checkoutCashBtn: string
+    checkoutInstallmentsBtn: string
     accessLabel: string
     guaranteeLabel: string
     whatsIncludedTitle: string
@@ -292,7 +295,10 @@ export const translations: Record<Language, TranslationContent> = {
       availableInLabel: 'Idiomas Disponíveis',
       tuitionLabel: 'Investimento',
       priceMain: 'US$ 350',
-      priceInstallments: 'em até 3x no cartão',
+      priceInstallments: 'à vista ou 3x de US$ 116,67 mensais no cartão',
+      priceSummary: 'US$ 350 à vista ou 3x de US$ 116,67 mensais no cartão',
+      checkoutCashBtn: 'Matricular-se — US$ 350 à vista',
+      checkoutInstallmentsBtn: 'Matricular-se — 3x de US$ 116,67/mês',
       accessLabel: '12 meses de acesso ao AVA',
       guaranteeLabel: '7 dias de garantia incondicional',
       whatsIncludedTitle: 'O que está incluído na matrícula:',
@@ -314,7 +320,7 @@ export const translations: Record<Language, TranslationContent> = {
       enrollOptionAvaBtn: 'Ir para o AVA Agora',
       enrollOptionContactTitle: 'Atendimento com a Secretaria Acadêmica',
       enrollOptionContactDesc:
-        'Ligue ou envie SMS para +1 (786) 347-8765, ou escreva para secretaria@hemingwayschool.com (PT / EN / ES), para tirar dúvidas sobre matrícula e parcelamento em 3x.',
+        'Ligue ou envie SMS para +1 (786) 347-8765, ou escreva para secretaria@hemingwayschool.com (PT / EN / ES), para tirar dúvidas sobre matrícula e as 3 cobranças mensais de US$ 116,67.',
       enrollOptionContactBtn: 'Ligar: +1 (786) 347-8765',
       enrollOptionEmailBtn: 'Enviar E-mail para Secretaria',
       syllabusModalTitle: 'Estrutura Curricular da Trilha',
@@ -728,7 +734,10 @@ export const translations: Record<Language, TranslationContent> = {
       availableInLabel: 'Available Languages',
       tuitionLabel: 'Tuition',
       priceMain: 'US$ 350',
-      priceInstallments: 'or 3x card installments',
+      priceInstallments: 'one-time or 3 monthly payments of US$ 116.67',
+      priceSummary: 'US$ 350 one-time or 3 monthly payments of US$ 116.67',
+      checkoutCashBtn: 'Enroll — US$ 350 one-time',
+      checkoutInstallmentsBtn: 'Enroll — 3x US$ 116.67/month',
       accessLabel: '12 months LMS access',
       guaranteeLabel: '7-day unconditional guarantee',
       whatsIncludedTitle: 'Included with your enrollment:',
@@ -750,7 +759,7 @@ export const translations: Record<Language, TranslationContent> = {
       enrollOptionAvaBtn: 'Go to Student Portal Now',
       enrollOptionContactTitle: 'Admissions Office Support',
       enrollOptionContactDesc:
-        'Call or text +1 (786) 347-8765, or email secretaria@hemingwayschool.com (PT / EN / ES), for questions about enrollment and 3x installments.',
+        'Call or text +1 (786) 347-8765, or email secretaria@hemingwayschool.com (PT / EN / ES), for questions about enrollment and 3 monthly payments of US$ 116.67.',
       enrollOptionContactBtn: 'Call: +1 (786) 347-8765',
       enrollOptionEmailBtn: 'Email Admissions Office',
       syllabusModalTitle: 'Track Curriculum & Syllabus',
@@ -1164,7 +1173,10 @@ export const translations: Record<Language, TranslationContent> = {
       availableInLabel: 'Idiomas Disponibles',
       tuitionLabel: 'Inversión',
       priceMain: 'US$ 350',
-      priceInstallments: 'en hasta 3x con tarjeta',
+      priceInstallments: 'al contado o 3 pagos mensuales de US$ 116,67',
+      priceSummary: 'US$ 350 al contado o 3 pagos mensuales de US$ 116,67',
+      checkoutCashBtn: 'Matricularse — US$ 350 al contado',
+      checkoutInstallmentsBtn: 'Matricularse — 3x de US$ 116,67/mes',
       accessLabel: '12 meses de acceso al AVA',
       guaranteeLabel: '7 días de garantía incondicional',
       whatsIncludedTitle: 'Qué incluye su matrícula:',
@@ -1186,7 +1198,7 @@ export const translations: Record<Language, TranslationContent> = {
       enrollOptionAvaBtn: 'Ir al AVA Ahora',
       enrollOptionContactTitle: 'Atención de la Secretaría Académica',
       enrollOptionContactDesc:
-        'Llame o envíe SMS al +1 (786) 347-8765, o escriba a secretaria@hemingwayschool.com (PT / EN / ES), para resolver dudas sobre matrícula y pago en 3x.',
+        'Llame o envíe SMS al +1 (786) 347-8765, o escriba a secretaria@hemingwayschool.com (PT / EN / ES), para resolver dudas sobre matrícula y los 3 pagos mensuales de US$ 116,67.',
       enrollOptionContactBtn: 'Llamar: +1 (786) 347-8765',
       enrollOptionEmailBtn: 'Enviar Correo a Secretaría',
       syllabusModalTitle: 'Estructura Curricular de la Ruta',

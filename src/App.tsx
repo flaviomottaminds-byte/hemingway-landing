@@ -37,6 +37,7 @@ import { TrackDetailPage } from './components/TrackDetailPage'
 import {
   CONTACT_CONFIG,
   SHOW_TESTIMONIALS,
+  STRIPE_CHECKOUT_LINKS,
   TRACK_SLUGS,
   getEmailHref,
   getPhoneHref,
@@ -458,7 +459,6 @@ export function App() {
           track={activeTrack}
           avaUrl={AVA_URL}
           onBackToTracks={() => navigateToHome('trilhas')}
-          onEnroll={(track) => setSelectedEnrollTrack(track)}
           onSelectTrack={navigateToTrack}
         />
       ) : (
@@ -871,28 +871,28 @@ export function App() {
                   </div>
                 </div>
 
-                {/* Rodapé do Card: Botão "Matricular-se Agora" + Link para Página da Trilha */}
+                {/* Rodapé do Card: Botão principal leva à página da trilha + Botão de Ementa rápida */}
                 <div className="px-6 pb-6 pt-4 sm:px-8 sm:pb-8 border-t border-slate-100 bg-slate-50/60 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedEnrollTrack(track)}
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold gold-button-primary cursor-pointer"
-                  >
-                    <span>{track.ctaLabel}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-
                   <a
                     href={TRACK_SLUGS[track.id]}
                     onClick={(e) => {
                       e.preventDefault()
                       navigateToTrack(track.id)
                     }}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold text-[#0F172A] bg-white hover:bg-slate-100 border border-slate-300 transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold gold-button-primary"
+                  >
+                    <span>{track.ctaLabel}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSyllabusTrack(track)}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold text-[#0F172A] bg-white hover:bg-slate-100 border border-slate-300 transition-colors cursor-pointer"
                   >
                     <BookOpen className="w-4 h-4 text-[#0F172A]" />
-                    <span>{t.tracksSection.viewFullTrackBtn}</span>
-                  </a>
+                    <span>{t.tracksSection.viewSyllabusBtn}</span>
+                  </button>
                 </div>
               </article>
             ))}
@@ -1530,27 +1530,37 @@ export function App() {
                 {t.tracksSection.enrollModalSubtitle}
               </p>
 
-              {/* Opção 1: Ir direto para o AVA */}
-              <div className="p-5 rounded-2xl bg-[#0F172A] text-white space-y-3 border border-[#D4AF37]/40">
-                <div className="flex items-center gap-2.5">
-                  <GraduationCap className="w-5 h-5 text-[#D4AF37]" />
-                  <h4 className="text-sm font-extrabold">
-                    {t.tracksSection.enrollOptionAvaTitle}
-                  </h4>
+              {/* Opção 1: Checkout Direto via Stripe (À vista ou 3x mensais) */}
+              {STRIPE_CHECKOUT_LINKS[selectedEnrollTrack.id] && (
+                <div className="p-5 rounded-2xl bg-[#0F172A] text-white space-y-3 border border-[#D4AF37]/40">
+                  <div className="flex items-center gap-2.5">
+                    <GraduationCap className="w-5 h-5 text-[#D4AF37]" />
+                    <h4 className="text-sm font-extrabold">
+                      {t.tracksSection.priceSummary}
+                    </h4>
+                  </div>
+                  <div className="space-y-2.5">
+                    <a
+                      href={STRIPE_CHECKOUT_LINKS[selectedEnrollTrack.id].cashUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold gold-button-primary flex items-center justify-center gap-2"
+                    >
+                      <span>{t.tracksSection.checkoutCashBtn}</span>
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                    <a
+                      href={STRIPE_CHECKOUT_LINKS[selectedEnrollTrack.id].installmentsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-white/10 hover:bg-white/15 text-[#F3E5AB] border border-[#D4AF37]/50 flex items-center justify-center gap-2 transition-colors"
+                    >
+                      <span>{t.tracksSection.checkoutInstallmentsBtn}</span>
+                      <ExternalLink className="w-4 h-4 text-[#D4AF37]" />
+                    </a>
+                  </div>
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  {t.tracksSection.enrollOptionAvaDesc}
-                </p>
-                <a
-                  href={AVA_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold gold-button-primary flex items-center justify-center gap-2"
-                >
-                  <span>{t.tracksSection.enrollOptionAvaBtn}</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              </div>
+              )}
 
               {/* Opção 2: Falar com a Secretaria (Ligação/SMS ou E-mail) */}
               <div className="p-5 rounded-2xl bg-[#FAF8F2] border border-[#D4AF37]/50 space-y-3">

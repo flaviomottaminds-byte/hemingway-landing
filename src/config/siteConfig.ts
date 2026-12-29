@@ -22,8 +22,38 @@ export const CONTACT_CONFIG = {
 export const OFFER_CONFIG = {
   priceUsd: 350,
   installmentsCount: 3,
+  installmentPriceUsd: '116,67',
   accessMonths: 12,
   guaranteeDays: 7,
+}
+
+export interface TrackCheckoutLinks {
+  cashUrl: string
+  installmentsUrl: string
+}
+
+/**
+ * Links oficiais de Checkout da Stripe por trilha:
+ * - cashUrl: pagamento à vista (US$ 350)
+ * - installmentsUrl: 3 cobranças mensais programadas de US$ 116,67
+ */
+export const STRIPE_CHECKOUT_LINKS: Record<string, TrackCheckoutLinks> = {
+  hospitality: {
+    cashUrl: 'https://buy.stripe.com/8x2aEX3083eJfxX0qW7wA00',
+    installmentsUrl: 'https://buy.stripe.com/6oUdR908WcPjbhH1v07wA04',
+  },
+  leadership: {
+    cashUrl: 'https://buy.stripe.com/5kQ4gzgAU6qVdpP5Lg7wA01',
+    installmentsUrl: 'https://buy.stripe.com/9B614n4Sc2aFc1La1w7wA05',
+  },
+  integration: {
+    cashUrl: 'https://buy.stripe.com/4gM6oH98sg1vdpPddI7wA02',
+    installmentsUrl: 'https://buy.stripe.com/fZudR998s6qV2Lb7To7wA06',
+  },
+  english: {
+    cashUrl: 'https://buy.stripe.com/bJe28r1G0bLfc1L6Pk7wA03',
+    installmentsUrl: 'https://buy.stripe.com/aFa4gz5WgbLf2Lba1w7wA07',
+  },
 }
 
 /**

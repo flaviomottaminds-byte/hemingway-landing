@@ -15,6 +15,7 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import {
+  STRIPE_CHECKOUT_LINKS,
   getEmailHref,
   getPhoneHref,
 } from '../config/siteConfig'
@@ -29,7 +30,6 @@ interface TrackDetailPageProps {
   track: CourseTrack
   avaUrl: string
   onBackToTracks: () => void
-  onEnroll: (track: CourseTrack) => void
   onSelectTrack: (trackId: string) => void
 }
 
@@ -38,12 +38,12 @@ export function TrackDetailPage({
   track,
   avaUrl,
   onBackToTracks,
-  onEnroll,
   onSelectTrack,
 }: TrackDetailPageProps) {
   const t = translations[lang]
   const ts = t.tracksSection
   const otherTracks = ts.tracks.filter((item) => item.id !== track.id)
+  const checkout = STRIPE_CHECKOUT_LINKS[track.id]
 
   const phoneHref = getPhoneHref()
   const emailHref = getEmailHref(
@@ -163,18 +163,33 @@ export function TrackDetailPage({
                   </ul>
                 </div>
 
-                {/* Botões de Ação */}
+                {/* Botões de Matrícula Direta (Stripe Checkout) + Contato Secundário */}
                 <div className="space-y-3 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => onEnroll(track)}
-                    className="w-full py-4 px-6 rounded-xl text-sm sm:text-base font-extrabold gold-button-primary flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <span>{track.ctaLabel}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                  {checkout && (
+                    <>
+                      <a
+                        href={checkout.cashUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-4 px-5 rounded-xl text-sm sm:text-base font-extrabold gold-button-primary flex items-center justify-center gap-2"
+                      >
+                        <span>{ts.checkoutCashBtn}</span>
+                        <ExternalLink className="w-4 h-4 shrink-0" />
+                      </a>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <a
+                        href={checkout.installmentsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-3.5 px-5 rounded-xl text-sm font-extrabold bg-white/10 hover:bg-white/15 text-[#F3E5AB] border border-[#D4AF37]/60 flex items-center justify-center gap-2 transition-colors"
+                      >
+                        <span>{ts.checkoutInstallmentsBtn}</span>
+                        <ExternalLink className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                      </a>
+                    </>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                     <a
                       href={phoneHref}
                       className="py-3 px-4 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 text-white border border-[#D4AF37]/40 flex items-center justify-center gap-2 transition-colors"
