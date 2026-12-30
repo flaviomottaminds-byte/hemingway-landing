@@ -32,8 +32,10 @@ import {
 } from 'lucide-react'
 import { translations, type Language, type CourseTrack } from './translations/translations'
 import { hemingwayTranslations } from './translations/hemingwayTranslations'
+import { legalTranslations } from './translations/legalTranslations'
 import { ErnestHemingwayPage } from './components/ErnestHemingwayPage'
 import { TrackDetailPage } from './components/TrackDetailPage'
+import { LegalPage } from './components/LegalPage'
 import {
   CONTACT_CONFIG,
   SHOW_TESTIMONIALS,
@@ -79,11 +81,14 @@ export function App() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0)
   const [selectedSyllabusTrack, setSelectedSyllabusTrack] = useState<CourseTrack | null>(null)
   const [selectedEnrollTrack, setSelectedEnrollTrack] = useState<CourseTrack | null>(null)
-  const [legalModalType, setLegalModalType] = useState<'terms' | 'privacy' | null>(null)
   const [isScrolled, setIsScrolled] = useState(false)
-  const [currentPage, setCurrentPage] = useState<'home' | 'ernest-hemingway' | 'track'>(() => {
-    const path = window.location.pathname
+  const [currentPage, setCurrentPage] = useState<
+    'home' | 'ernest-hemingway' | 'track' | 'terms' | 'privacy'
+  >(() => {
+    const path = window.location.pathname.replace(/\/+$/, '') || '/'
     if (path === '/ernest-hemingway') return 'ernest-hemingway'
+    if (path === '/termos') return 'terms'
+    if (path === '/privacidade') return 'privacy'
     if (getTrackIdByPath(path)) return 'track'
     return 'home'
   })
@@ -93,6 +98,7 @@ export function App() {
 
   const t = translations[lang]
   const ht = hemingwayTranslations[lang]
+  const lt = legalTranslations[lang]
   const activeTrack =
     activeTrackId ? t.tracksSection.tracks.find((tr) => tr.id === activeTrackId) || null : null
 
@@ -145,6 +151,12 @@ export function App() {
     if (currentPage === 'ernest-hemingway') {
       pageTitle = ht.metaTitle
       pageDescription = ht.subtitle
+    } else if (currentPage === 'terms') {
+      pageTitle = lt.terms.metaTitle
+      pageDescription = lt.terms.metaDescription
+    } else if (currentPage === 'privacy') {
+      pageTitle = lt.privacy.metaTitle
+      pageDescription = lt.privacy.metaDescription
     } else if (currentPage === 'track' && activeTrack) {
       pageTitle = activeTrack.seoTitle
       pageDescription = activeTrack.seoDescription
@@ -155,14 +167,32 @@ export function App() {
     if (metaDesc) {
       metaDesc.setAttribute('content', pageDescription)
     }
-  }, [lang, currentPage, activeTrack, t.meta.title, t.hero.subheadline, ht.metaTitle, ht.subtitle])
+  }, [
+    lang,
+    currentPage,
+    activeTrack,
+    t.meta.title,
+    t.hero.subheadline,
+    ht.metaTitle,
+    ht.subtitle,
+    lt.terms.metaTitle,
+    lt.terms.metaDescription,
+    lt.privacy.metaTitle,
+    lt.privacy.metaDescription,
+  ])
 
   useEffect(() => {
     const handlePopState = () => {
-      const path = window.location.pathname
+      const path = window.location.pathname.replace(/\/+$/, '') || '/'
       const trackId = getTrackIdByPath(path)
       if (path === '/ernest-hemingway') {
         setCurrentPage('ernest-hemingway')
+        setActiveTrackId(null)
+      } else if (path === '/termos') {
+        setCurrentPage('terms')
+        setActiveTrackId(null)
+      } else if (path === '/privacidade') {
+        setCurrentPage('privacy')
         setActiveTrackId(null)
       } else if (trackId) {
         setCurrentPage('track')
@@ -175,6 +205,17 @@ export function App() {
     window.addEventListener('popstate', handlePopState)
     return () => window.removeEventListener('popstate', handlePopState)
   }, [])
+
+  const navigateToLegal = (type: 'terms' | 'privacy') => {
+    const targetPath = type === 'terms' ? '/termos' : '/privacidade'
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath)
+    }
+    setCurrentPage(type)
+    setActiveTrackId(null)
+    setMobileMenuOpen(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   const navigateToHemingway = () => {
     if (window.location.pathname !== '/ernest-hemingway') {
@@ -512,6 +553,13 @@ export function App() {
           lang={lang}
           avaUrl={AVA_URL}
           onBackHome={navigateToHome}
+        />
+      ) : currentPage === 'terms' || currentPage === 'privacy' ? (
+        <LegalPage
+          lang={lang}
+          type={currentPage}
+          onBackHome={() => navigateToHome()}
+          onSwitchLegal={navigateToLegal}
         />
       ) : currentPage === 'track' && activeTrack ? (
         <TrackDetailPage
@@ -1469,25 +1517,38 @@ export function App() {
               </h4>
               <ul className="space-y-2.5 text-sm">
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => setLegalModalType('terms')}
-                    className="hover:text-[#D4AF37] transition-colors text-left cursor-pointer"
+                  <a
+                    href="/termos"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      navigateToLegal('terms')
+                    }}
+                    className="hover:text-[#D4AF37] transition-colors"
                   >
-                    {t.footer.termsOfUse}
-                  </button>
+                    {lt.terms.linkLabel}
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => setLegalModalType('privacy')}
-                    className="hover:text-[#D4AF37] transition-colors text-left cursor-pointer"
+                  <a
+                    href="/privacidade"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      navigateToLegal('privacy')
+                    }}
+                    className="hover:text-[#D4AF37] transition-colors"
                   >
-                    {t.footer.privacyPolicy}
-                  </button>
+                    {lt.privacy.linkLabel}
+                  </a>
                 </li>
                 <li>
-                  <a href="#certificacao" className="hover:text-[#D4AF37] transition-colors">
+                  <a
+                    href="/#certificacao"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      navigateToHome('certificacao')
+                    }}
+                    className="hover:text-[#D4AF37] transition-colors"
+                  >
                     {t.footer.certificateValidation}
                   </a>
                 </li>
@@ -1807,52 +1868,6 @@ export function App() {
                 >
                   <span>{selectedSyllabusTrack.ctaLabel}</span>
                   <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* =====================================================================
-          MODAL 3: TERMOS DE USO & POLÍTICA DE PRIVACIDADE
-      ===================================================================== */}
-      {legalModalType && (
-        <div
-          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4"
-          onClick={() => setLegalModalType(null)}
-        >
-          <div
-            className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-[#D4AF37]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="bg-[#0F172A] px-6 py-4 border-b border-[#D4AF37]/40 flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-white">
-                {legalModalType === 'terms'
-                  ? t.footer.legalModalTermsTitle
-                  : t.footer.legalModalPrivacyTitle}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setLegalModalType(null)}
-                className="p-1.5 rounded-xl bg-white/10 text-slate-300 hover:text-white cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="p-6 space-y-4">
-              <p className="text-sm text-slate-600 leading-relaxed">
-                {legalModalType === 'terms'
-                  ? t.footer.legalModalTermsBody
-                  : t.footer.legalModalPrivacyBody}
-              </p>
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => setLegalModalType(null)}
-                  className="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-[#0F172A] text-[#D4AF37] cursor-pointer"
-                >
-                  {t.tracksSection.closeBtn}
                 </button>
               </div>
             </div>
