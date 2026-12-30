@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import {
   Award,
   BookOpen,
@@ -44,6 +44,12 @@ import {
   getPhoneHref,
   getTrackIdByPath,
 } from './config/siteConfig'
+import {
+  trackInitiateCheckout,
+  trackPageView,
+  trackViewContent,
+  trackWhatsAppClick,
+} from './utils/metaPixel'
 
 const AVA_URL = 'https://ava.hemingwayschool.com'
 
@@ -89,6 +95,46 @@ export function App() {
   const ht = hemingwayTranslations[lang]
   const activeTrack =
     activeTrackId ? t.tracksSection.tracks.find((tr) => tr.id === activeTrackId) || null : null
+
+  const isFirstPageViewRef = useRef(true)
+  const tracksSectionRef = useRef<HTMLElement | null>(null)
+  const hasTrackedTracksViewRef = useRef(false)
+
+  useEffect(() => {
+    if (isFirstPageViewRef.current) {
+      isFirstPageViewRef.current = false
+      return
+    }
+    trackPageView()
+  }, [lang, currentPage, activeTrackId])
+
+  useEffect(() => {
+    if (currentPage !== 'home') {
+      hasTrackedTracksViewRef.current = false
+      return
+    }
+    const el = tracksSectionRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && !hasTrackedTracksViewRef.current) {
+            hasTrackedTracksViewRef.current = true
+            trackViewContent({
+              contentName: t.tracksSection.title,
+              language: lang,
+            })
+            observer.disconnect()
+          }
+        }
+      },
+      { threshold: 0.2 },
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [currentPage, lang, t.tracksSection.title])
 
   useEffect(() => {
     localStorage.setItem('hemingway_landing_lang', lang)
@@ -543,6 +589,7 @@ export function App() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick('hero', lang)}
                   className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl text-base font-extrabold bg-[#25D366] hover:bg-[#1EBE5D] text-[#0F172A] shadow-lg transition-all"
                 >
                   <WhatsAppIcon className="w-5 h-5 shrink-0" />
@@ -767,7 +814,11 @@ export function App() {
       {/* =====================================================================
           3. VITRINE DE TRILHAS E CURSOS (CARDS DE VENDA — #trilhas)
       ===================================================================== */}
-      <section id="trilhas" className="py-20 sm:py-28 bg-[#F8FAFC] scroll-mt-20">
+      <section
+        id="trilhas"
+        ref={tracksSectionRef}
+        className="py-20 sm:py-28 bg-[#F8FAFC] scroll-mt-20"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Cabeçalho da Vitrine */}
           <div className="max-w-3xl mx-auto text-center space-y-4">
@@ -901,6 +952,13 @@ export function App() {
                     href={TRACK_SLUGS[track.id]}
                     onClick={(e) => {
                       e.preventDefault()
+                      trackInitiateCheckout({
+                        trackId: track.id,
+                        trackTitle: track.title,
+                        plan: 'track_cta',
+                        value: 350,
+                        language: lang,
+                      })
                       navigateToTrack(track.id)
                     }}
                     className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold gold-button-primary"
@@ -1496,6 +1554,7 @@ export function App() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Talk on WhatsApp"
+          onClick={() => trackWhatsAppClick('floating', lang)}
           className="group flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-[#0F172A] w-12 h-12 sm:w-auto sm:h-auto sm:pl-3.5 sm:pr-4 sm:py-2.5 rounded-full shadow-2xl border-2 border-white/80 transition-all duration-300 hover:scale-105"
         >
           <WhatsAppIcon className="w-6 h-6 sm:w-5 sm:h-5 shrink-0" />
@@ -1564,6 +1623,15 @@ export function App() {
                       href={STRIPE_CHECKOUT_LINKS[selectedEnrollTrack.id].cashUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        trackInitiateCheckout({
+                          trackId: selectedEnrollTrack.id,
+                          trackTitle: selectedEnrollTrack.title,
+                          plan: 'cash',
+                          value: 350,
+                          language: lang,
+                        })
+                      }
                       className="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold gold-button-primary flex items-center justify-center gap-2"
                     >
                       <span>{t.tracksSection.checkoutCashBtn}</span>
@@ -1573,6 +1641,15 @@ export function App() {
                       href={STRIPE_CHECKOUT_LINKS[selectedEnrollTrack.id].installmentsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        trackInitiateCheckout({
+                          trackId: selectedEnrollTrack.id,
+                          trackTitle: selectedEnrollTrack.title,
+                          plan: 'installments',
+                          value: 116.67,
+                          language: lang,
+                        })
+                      }
                       className="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-white/10 hover:bg-white/15 text-[#F3E5AB] border border-[#D4AF37]/50 flex items-center justify-center gap-2 transition-colors"
                     >
                       <span>{t.tracksSection.checkoutInstallmentsBtn}</span>

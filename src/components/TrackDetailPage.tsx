@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -19,6 +20,10 @@ import {
   getEmailHref,
   getPhoneHref,
 } from '../config/siteConfig'
+import {
+  trackInitiateCheckout,
+  trackViewContent,
+} from '../utils/metaPixel'
 import {
   translations,
   type CourseTrack,
@@ -50,6 +55,15 @@ export function TrackDetailPage({
     lang,
     `Secretaria Hemingway School — Informações sobre ${track.title}`,
   )
+
+  useEffect(() => {
+    trackViewContent({
+      contentName: track.title,
+      trackId: track.id,
+      value: 350,
+      language: lang,
+    })
+  }, [track.id, track.title, lang])
 
   return (
     <main className="flex-1 bg-[#F8FAFC] text-[#0F172A]">
@@ -171,6 +185,15 @@ export function TrackDetailPage({
                         href={checkout.cashUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() =>
+                          trackInitiateCheckout({
+                            trackId: track.id,
+                            trackTitle: track.title,
+                            plan: 'cash',
+                            value: 350,
+                            language: lang,
+                          })
+                        }
                         className="w-full py-4 px-5 rounded-xl text-sm sm:text-base font-extrabold gold-button-primary flex items-center justify-center gap-2"
                       >
                         <span>{ts.checkoutCashBtn}</span>
@@ -181,6 +204,15 @@ export function TrackDetailPage({
                         href={checkout.installmentsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() =>
+                          trackInitiateCheckout({
+                            trackId: track.id,
+                            trackTitle: track.title,
+                            plan: 'installments',
+                            value: 116.67,
+                            language: lang,
+                          })
+                        }
                         className="w-full py-3.5 px-5 rounded-xl text-sm font-extrabold bg-white/10 hover:bg-white/15 text-[#F3E5AB] border border-[#D4AF37]/60 flex items-center justify-center gap-2 transition-colors"
                       >
                         <span>{ts.checkoutInstallmentsBtn}</span>
