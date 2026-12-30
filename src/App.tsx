@@ -39,12 +39,26 @@ import {
   SHOW_TESTIMONIALS,
   STRIPE_CHECKOUT_LINKS,
   TRACK_SLUGS,
+  WHATSAPP_URL,
   getEmailHref,
   getPhoneHref,
   getTrackIdByPath,
 } from './config/siteConfig'
 
 const AVA_URL = 'https://ava.hemingwayschool.com'
+
+function WhatsAppIcon({ className = 'w-5 h-5' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.352.616 4.648 1.787 6.672L2.667 29.333l6.816-1.787a13.28 13.28 0 0 0 6.521 1.707h.005c7.36 0 13.324-5.973 13.324-13.337 0-3.56-1.387-6.907-3.904-9.424A13.24 13.24 0 0 0 16.004 2.667zm7.765 18.891c-.325.917-1.904 1.755-2.64 1.861-.672.096-1.525.139-2.464-.16-.565-.181-1.291-.421-2.219-.821-3.904-1.685-6.453-5.611-6.651-5.872-.192-.261-1.584-2.107-1.584-4.021 0-1.915 1.003-2.859 1.36-3.248.357-.389.779-.485 1.04-.485.261 0 .523.005.752.016.24.011.565-.091.885.677.325.784 1.109 2.704 1.205 2.901.096.197.16.427.032.688-.128.261-.192.427-.384.651-.192.224-.405.501-.576.672-.192.192-.395.4-.171.784.224.384.997 1.643 2.139 2.661 1.472 1.312 2.715 1.723 3.099 1.915.384.192.608.16.832-.096.224-.256.96-1.12 1.216-1.504.256-.384.512-.32.864-.192.352.128 2.24 1.056 2.624 1.248.384.192.64.288.736.448.096.16.096.928-.229 1.845z" />
+    </svg>
+  )
+}
 
 export function App() {
   const [lang, setLang] = useState<Language>(() => {
@@ -504,8 +518,8 @@ export function App() {
                 {t.hero.subheadline}
               </p>
 
-              {/* CTAs Primário e Secundário */}
-              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
+              {/* CTAs Primário, Secundário e WhatsApp */}
+              <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4">
                 <a
                   href="#trilhas"
                   className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl text-base font-extrabold gold-button-primary"
@@ -523,6 +537,16 @@ export function App() {
                   <GraduationCap className="w-5 h-5 text-[#D4AF37]" />
                   <span>{t.hero.secondaryCta}</span>
                   <ExternalLink className="w-4 h-4 text-[#D4AF37]" />
+                </a>
+
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl text-base font-extrabold bg-[#25D366] hover:bg-[#1EBE5D] text-[#0F172A] shadow-lg transition-all"
+                >
+                  <WhatsAppIcon className="w-5 h-5 shrink-0" />
+                  <span>Talk on WhatsApp</span>
                 </a>
               </div>
 
@@ -1464,24 +1488,20 @@ export function App() {
       </footer>
 
       {/* =====================================================================
-          BOTÃO FLUTUANTE DE ATENDIMENTO DA SECRETARIA (LIGAÇÃO + E-MAIL, COMPACTO)
+          BOTÃO FLUTUANTE DE WHATSAPP (CANTO INFERIOR DIREITO, SEM COBRIR MOBILE)
       ===================================================================== */}
-      <div className="fixed bottom-4 right-4 z-40 flex items-center gap-1.5 bg-[#0F172A]/95 backdrop-blur-md p-1.5 rounded-full shadow-2xl border border-[#D4AF37]/70">
+      <div className="fixed bottom-4 right-4 z-40">
         <a
-          href={getPhoneHref()}
-          aria-label={t.contactWidget.callAriaLabel}
-          className="flex items-center gap-2 bg-[#D4AF37] hover:bg-[#E2C15A] text-[#0F172A] pl-3 pr-3.5 py-2 rounded-full text-xs font-extrabold transition-colors whitespace-nowrap"
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Talk on WhatsApp"
+          className="group flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-[#0F172A] w-12 h-12 sm:w-auto sm:h-auto sm:pl-3.5 sm:pr-4 sm:py-2.5 rounded-full shadow-2xl border-2 border-white/80 transition-all duration-300 hover:scale-105"
         >
-          <Phone className="w-3.5 h-3.5 shrink-0" />
-          <span>{t.contactWidget.callLabel}</span>
-        </a>
-        <a
-          href={getEmailHref(lang)}
-          aria-label={t.contactWidget.emailAriaLabel}
-          className="flex items-center gap-1.5 text-[#F3E5AB] hover:text-white hover:bg-white/10 px-3 py-2 rounded-full text-xs font-bold transition-colors whitespace-nowrap"
-        >
-          <Mail className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
-          <span className="hidden sm:inline">{t.contactWidget.emailLabel}</span>
+          <WhatsAppIcon className="w-6 h-6 sm:w-5 sm:h-5 shrink-0" />
+          <span className="hidden sm:inline text-xs font-extrabold whitespace-nowrap">
+            Talk on WhatsApp
+          </span>
         </a>
       </div>
 

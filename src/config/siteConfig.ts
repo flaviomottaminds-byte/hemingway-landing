@@ -9,12 +9,15 @@ export type ContactChannel = 'phone' | 'email' | 'whatsapp'
  * Nota: este número ainda não está no WhatsApp — NÃO gerar links wa.me para ele.
  */
 export const CONTACT_CONFIG = {
-  channel: 'phone' as ContactChannel,
+  channel: 'whatsapp' as ContactChannel,
   phoneDisplay: '+1 (786) 347-8765',
   phoneE164: '+17863478765',
   email: 'secretaria@hemingwayschool.com',
-  whatsappNumber: '',
+  whatsappNumber: '17863478765',
 }
+
+export const WHATSAPP_URL =
+  'https://wa.me/17863478765?text=Hello!%20I%27d%20like%20to%20know%20more%20about%20Hemingway%20School%20tracks.'
 
 /**
  * Configuração centralizada da oferta comercial das trilhas.
