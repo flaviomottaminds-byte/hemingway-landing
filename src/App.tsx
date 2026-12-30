@@ -1091,6 +1091,18 @@ export function App() {
                 {t.certificationSection.subtitle}
               </p>
 
+              <div>
+                <a
+                  href="https://mustedu.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-extrabold text-[#0F172A] hover:text-[#B89024] underline decoration-[#D4AF37] underline-offset-4 transition-colors"
+                >
+                  <span>{t.certificationSection.mustUniversityLinkLabel}</span>
+                  <ExternalLink className="w-4 h-4 text-[#B89024]" />
+                </a>
+              </div>
+
               <div className="space-y-4 pt-2">
                 {t.certificationSection.benefits.map((b, i) => (
                   <div
@@ -1525,6 +1537,21 @@ export function App() {
                 </a>
               </div>
             </div>
+          </div>
+
+          {/* Aviso Institucional de Cursos Livres / Parceria MUST University */}
+          <div className="pt-6 pb-2 border-b border-white/10">
+            <p className="text-xs text-slate-400 leading-relaxed text-center sm:text-left">
+              {t.footer.nonDegreeNotice}{' '}
+              <a
+                href="https://mustedu.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#D4AF37] hover:underline font-semibold"
+              >
+                mustedu.com
+              </a>
+            </p>
           </div>
 
           {/* Direitos Autorais e Seletor de Idioma no Rodapé (com espaçamento extra para o botão flutuante nunca cobrir texto) */}

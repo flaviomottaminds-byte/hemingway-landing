@@ -169,6 +169,7 @@ export interface TranslationContent {
     }
     ctaPrimary: string
     ctaSecondary: string
+    mustUniversityLinkLabel: string
   }
   faqSection: {
     eyebrow: string
@@ -201,6 +202,7 @@ export interface TranslationContent {
     companyEntity: string
     companyAddress: string
     companyDoc: string
+    nonDegreeNotice: string
     copyright: string
     madeForCommunity: string
     legalModalTermsTitle: string
@@ -227,11 +229,11 @@ export const translations: Record<Language, TranslationContent> = {
       languageLabel: 'Idioma',
     },
     hero: {
-      badge: 'INSTITUIÇÃO OFICIAL DE EDUCAÇÃO PROFISSIONAL • PT | EN | ES',
+      badge: 'EDUCAÇÃO PROFISSIONAL ONLINE • PT | EN | ES',
       headline: 'Qualificação Profissional, Liderança e Adaptação para a ',
       headlineHighlight: 'Comunidade Imigrante nos EUA',
       subheadline:
-        'Domine na prática o mercado norte-americano com trilhas rápidas, apostilas interativas, plantões ao vivo e certificação reconhecida no seu idioma (Português, Inglês e Espanhol).',
+        'Qualificação profissional online para imigrantes nos Estados Unidos — em português, inglês e espanhol, com certificado emitido em parceria com a MUST University.',
       primaryCta: 'Conhecer os Cursos',
       secondaryCta: 'Já sou Aluno — Acessar AVA',
       trustItems: {
@@ -257,8 +259,8 @@ export const translations: Record<Language, TranslationContent> = {
         liveBadge: 'PLANTÕES AO VIVO',
         moduleTitle: 'Padrões Americanos de Excelência & Liderança',
         moduleMeta: 'Apostila PDF + Vídeo-aula + Mentoria Multilíngue',
-        certReadyTitle: 'Certificado Oficial Incluso',
-        certReadySub: 'Validação digital para currículo e LinkedIn nos EUA',
+        certReadyTitle: 'Certificado Digital Verificável',
+        certReadySub: 'Emitido em parceria com a MUST University (EUA)',
         avaAccessLabel: 'ava.hemingwayschool.com',
       },
     },
@@ -306,7 +308,7 @@ export const translations: Record<Language, TranslationContent> = {
         '12 meses de acesso integral ao Portal do Aluno (AVA)',
         'Apostilas diagramadas em PDF + Vídeo-aulas em PT, EN e ES',
         'Plantões ao vivo para dúvidas práticas nos EUA',
-        'Certificado Oficial Verificável incluso após conclusão',
+        'Certificado digital verificável de curso livre emitido em parceria com a MUST University',
       ],
       viewFullTrackBtn: 'Ver Página da Trilha',
       backToTracksBtn: 'Voltar para Todas as Trilhas',
@@ -532,8 +534,8 @@ export const translations: Record<Language, TranslationContent> = {
           step: 'PILAR 04',
           title: 'Certificado Verificável',
           description:
-            'Emissão de certificado profissional oficial ao concluir a trilha para impulsionar o seu currículo (Resume) e perfil profissional nos EUA.',
-          highlightTag: 'Validação Digital nos EUA',
+            'Emissão de certificado digital verificável de curso livre em parceria com a MUST University ao concluir a trilha para impulsionar o seu currículo nos EUA.',
+          highlightTag: 'Parceria MUST University',
         },
       ],
       bottomCalloutTitle: 'Pronto para acessar o Ambiente Virtual de Aprendizagem?',
@@ -542,10 +544,10 @@ export const translations: Record<Language, TranslationContent> = {
       bottomCalloutCta: 'Acessar Portal do Aluno (AVA)',
     },
     certificationSection: {
-      eyebrow: 'CERTIFICAÇÃO OFICIAL RECONHECIDA',
+      eyebrow: 'CERTIFICAÇÃO EM PARCERIA COM A MUST UNIVERSITY',
       title: 'Valorize o Seu Resume nos Estados Unidos com Certificação Verificável',
       subtitle:
-        'Ao concluir qualquer trilha e atingir a nota mínima na avaliação final no AVA, seu Certificado Oficial da Hemingway School é emitido imediatamente em formato bilíngue/multilíngue.',
+        'Você estuda na plataforma da Hemingway School, com suporte em português pelo WhatsApp. Ao concluir sua trilha, recebe um certificado digital verificável de curso livre, emitido em parceria com a MUST University, instituição americana sediada em Deerfield Beach, Flórida.',
       benefits: [
         {
           title: 'Emissão em Inglês, Português ou Espanhol',
@@ -553,31 +555,32 @@ export const translations: Record<Language, TranslationContent> = {
         },
         {
           title: 'Código Único de Autenticidade',
-          desc: 'Cada certificado possui registro institucional, carga horária detalhada e verificação digital de conclusão.',
+          desc: 'Cada certificado possui registro de curso livre, carga horária detalhada e verificação digital de conclusão.',
         },
         {
           title: 'Pronto para LinkedIn e Impressão Premium',
-          desc: 'Layout institucional em alta resolução (PDF) ideal para anexar em processos seletivos e entrevistas nos EUA.',
+          desc: 'Layout em alta resolução (PDF) ideal para anexar em processos seletivos e entrevistas nos EUA.',
         },
       ],
       certMock: {
         header: 'HEMINGWAY SCHOOL',
-        subHeader: 'PROFESSIONAL EDUCATION & LEADERSHIP INSTITUTE • USA',
+        subHeader: 'PARTNERSHIP WITH MUST UNIVERSITY • DEERFIELD BEACH, FL',
         certifiesThat: 'Certificamos para os devidos fins profissionais que',
         sampleStudent: 'ALEXANDRE MARTINS SILVA',
-        completedText: 'concluiu com aproveitamento de excelência a Trilha de Qualificação Profissional em',
+        completedText: 'concluiu com aproveitamento de excelência o curso livre de qualificação profissional em',
         sampleCourse: 'Hospitality, Leadership & American Service Standards',
-        workloadText: 'Carga Horária: 40 Horas • Modalidade: Educação Profissional Continuada',
+        workloadText: 'Carga Horária: 40 Horas • Curso Livre de Qualificação Profissional',
         dateLabel: 'Emitido em',
-        dateValue: 'Stuart, FL • USA',
+        dateValue: 'Stuart / Deerfield Beach, FL • USA',
         verifyCodeLabel: 'Código de Verificação',
         verifyCodeValue: 'HS-USA-2026-8941',
-        directorRole: 'Academic Board • Hemingway School',
-        sealText: 'VERIFIED USA CERTIFICATE',
+        directorRole: 'Hemingway School • MUST University',
+        sealText: 'VERIFIED CERTIFICATE',
         sampleWatermark: 'MODELO',
       },
       ctaPrimary: 'Escolher Minha Trilha e Certificar-me',
       ctaSecondary: 'Já sou Aluno — Emitir no AVA',
+      mustUniversityLinkLabel: 'Conheça a MUST University',
     },
     faqSection: {
       eyebrow: 'DÚVIDAS FREQUENTES (FAQ)',
@@ -611,7 +614,7 @@ export const translations: Record<Language, TranslationContent> = {
         {
           question: '5. O Certificado da Hemingway School é válido para o meu currículo (Resume) nos EUA?',
           answer:
-            'Sim! Ao concluir as aulas e a avaliação da trilha no AVA, você emite na hora o seu Certificado Profissional Oficial com código de verificação e carga horária, podendo gerá-lo em Inglês para apresentar a empregadores americanos, anexar ao seu Resume ou publicar no LinkedIn.',
+            'Sim! Ao concluir as aulas e a avaliação da trilha no AVA, você recebe o seu certificado digital verificável de curso livre, emitido em parceria com a MUST University (sediada em Deerfield Beach, Flórida), com código de verificação e carga horária, podendo gerá-lo em Inglês para apresentar a empregadores americanos, anexar ao seu Resume ou publicar no LinkedIn.',
         },
       ],
     },
@@ -639,6 +642,8 @@ export const translations: Record<Language, TranslationContent> = {
       companyEntity: 'BRAZILIAN EDUCATION LLC',
       companyAddress: '759 SW Federal Highway, Suite 304, Stuart, FL 34994, USA',
       companyDoc: 'Florida LLC • Document # L21000524316',
+      nonDegreeNotice:
+        'Os cursos da Hemingway School são cursos livres de qualificação profissional. O certificado é emitido em parceria com a MUST University e não equivale a diploma de graduação nem a licença profissional.',
       copyright:
         '© 2026 Hemingway School — Brazilian Education LLC (Stuart, FL, USA). Todos os direitos reservados.',
       madeForCommunity: 'Educação Profissional Multilíngue nos EUA • PT | EN | ES',
@@ -667,11 +672,11 @@ export const translations: Record<Language, TranslationContent> = {
       languageLabel: 'Language',
     },
     hero: {
-      badge: 'OFFICIAL PROFESSIONAL EDUCATION INSTITUTE • PT | EN | ES',
+      badge: 'ONLINE PROFESSIONAL EDUCATION • PT | EN | ES',
       headline: 'Professional Qualification, Leadership, and Adaptation for the ',
       headlineHighlight: 'Immigrant Community in the U.S.',
       subheadline:
-        'Master the North American job market with fast-track programs, interactive workbooks, live Q&A sessions, and recognized certification in your language (Portuguese, English, and Spanish).',
+        'Online professional qualification for immigrants in the United States — in Portuguese, English and Spanish, with a certificate issued in partnership with MUST University.',
       primaryCta: 'Explore Courses',
       secondaryCta: 'Already a Student — Access LMS',
       trustItems: {
@@ -696,8 +701,8 @@ export const translations: Record<Language, TranslationContent> = {
         liveBadge: 'LIVE MENTORING',
         moduleTitle: 'American Service Excellence & Leadership Standards',
         moduleMeta: 'PDF Workbook + Video Lesson + Multilingual Support',
-        certReadyTitle: 'Official Certificate Included',
-        certReadySub: 'Digital validation for your U.S. Resume & LinkedIn',
+        certReadyTitle: 'Verifiable Digital Certificate',
+        certReadySub: 'Issued in partnership with MUST University (USA)',
         avaAccessLabel: 'ava.hemingwayschool.com',
       },
     },
@@ -745,7 +750,7 @@ export const translations: Record<Language, TranslationContent> = {
         '12 months full access to the Student Portal (LMS)',
         'Formatted PDF workbooks + Video lessons in PT, EN & ES',
         'Live Q&A sessions for real-world U.S. workplace questions',
-        'Verifiable Official Certificate included upon completion',
+        'Verifiable digital non-degree certificate issued in partnership with MUST University',
       ],
       viewFullTrackBtn: 'View Track Page',
       backToTracksBtn: 'Back to All Tracks',
@@ -971,8 +976,8 @@ export const translations: Record<Language, TranslationContent> = {
           step: 'PILLAR 04',
           title: 'Verifiable Certificate',
           description:
-            'Official professional certificate issued upon track completion to boost your American Resume and LinkedIn profile.',
-          highlightTag: 'U.S. Digital Verification',
+            'Verifiable digital non-degree certificate issued in partnership with MUST University upon track completion to boost your American Resume.',
+          highlightTag: 'MUST University Partnership',
         },
       ],
       bottomCalloutTitle: 'Ready to enter the Virtual Learning Environment?',
@@ -981,10 +986,10 @@ export const translations: Record<Language, TranslationContent> = {
       bottomCalloutCta: 'Access Student Portal (LMS)',
     },
     certificationSection: {
-      eyebrow: 'RECOGNIZED OFFICIAL CERTIFICATION',
+      eyebrow: 'CERTIFICATION IN PARTNERSHIP WITH MUST UNIVERSITY',
       title: 'Strengthen Your U.S. Resume with Verifiable Certification',
       subtitle:
-        'Upon completing any track and passing the final assessment in the LMS, your Official Hemingway School Certificate is issued immediately in English, Portuguese, or Spanish.',
+        'You study on the Hemingway School platform, with support in your language via WhatsApp. When you complete your track, you receive a verifiable digital certificate for a non-degree professional course, issued in partnership with MUST University, an American institution based in Deerfield Beach, Florida.',
       benefits: [
         {
           title: 'Issued in English, Portuguese, or Spanish',
@@ -992,7 +997,7 @@ export const translations: Record<Language, TranslationContent> = {
         },
         {
           title: 'Unique Authenticity Code',
-          desc: 'Every certificate features institutional registration, detailed credit hours, and digital completion verification.',
+          desc: 'Every non-degree certificate features detailed credit hours and digital completion verification.',
         },
         {
           title: 'Ready for LinkedIn & High-Resolution Print',
@@ -1001,22 +1006,23 @@ export const translations: Record<Language, TranslationContent> = {
       ],
       certMock: {
         header: 'HEMINGWAY SCHOOL',
-        subHeader: 'PROFESSIONAL EDUCATION & LEADERSHIP INSTITUTE • USA',
+        subHeader: 'PARTNERSHIP WITH MUST UNIVERSITY • DEERFIELD BEACH, FL',
         certifiesThat: 'This is to certify for professional purposes that',
         sampleStudent: 'ALEXANDRE MARTINS SILVA',
-        completedText: 'has successfully completed with excellence the Professional Qualification Track in',
+        completedText: 'has successfully completed with excellence the non-degree Professional Qualification course in',
         sampleCourse: 'Hospitality, Leadership & American Service Standards',
-        workloadText: 'Workload: 40 Hours • Continuing Professional Education',
+        workloadText: 'Workload: 40 Hours • Non-Degree Continuing Education',
         dateLabel: 'Issued in',
-        dateValue: 'Stuart, FL • USA',
+        dateValue: 'Stuart / Deerfield Beach, FL • USA',
         verifyCodeLabel: 'Verification Code',
         verifyCodeValue: 'HS-USA-2026-8941',
-        directorRole: 'Academic Board • Hemingway School',
-        sealText: 'VERIFIED USA CERTIFICATE',
+        directorRole: 'Hemingway School • MUST University',
+        sealText: 'VERIFIED CERTIFICATE',
         sampleWatermark: 'SAMPLE',
       },
       ctaPrimary: 'Choose My Track & Get Certified',
       ctaSecondary: 'Already a Student — Issue in LMS',
+      mustUniversityLinkLabel: 'Meet MUST University',
     },
     faqSection: {
       eyebrow: 'FREQUENTLY ASKED QUESTIONS (FAQ)',
@@ -1050,7 +1056,7 @@ export const translations: Record<Language, TranslationContent> = {
         {
           question: '5. Is the Hemingway School Certificate valid for my U.S. Resume?',
           answer:
-            'Yes! As soon as you complete the lessons and final assessment in the LMS, you can generate your Official Professional Certificate with a verification code and credit hours. You can issue it directly in English to showcase to U.S. employers, attach to your Resume, or share on LinkedIn.',
+            'Yes! As soon as you complete the lessons and final assessment in the LMS, you receive your verifiable digital non-degree certificate, issued in partnership with MUST University (based in Deerfield Beach, Florida), with a verification code and credit hours. You can issue it directly in English to showcase to U.S. employers, attach to your Resume, or share on LinkedIn.',
         },
       ],
     },
@@ -1078,6 +1084,8 @@ export const translations: Record<Language, TranslationContent> = {
       companyEntity: 'BRAZILIAN EDUCATION LLC',
       companyAddress: '759 SW Federal Highway, Suite 304, Stuart, FL 34994, USA',
       companyDoc: 'Florida LLC • Document # L21000524316',
+      nonDegreeNotice:
+        'Hemingway School courses are non-degree professional qualification courses. The certificate is issued in partnership with MUST University and is not equivalent to a college degree or a professional license.',
       copyright:
         '© 2026 Hemingway School — Brazilian Education LLC (Stuart, FL, USA). All rights reserved.',
       madeForCommunity: 'Multilingual Professional Education in the U.S. • PT | EN | ES',
@@ -1106,11 +1114,11 @@ export const translations: Record<Language, TranslationContent> = {
       languageLabel: 'Idioma',
     },
     hero: {
-      badge: 'INSTITUCIÓN OFICIAL DE EDUCACIÓN PROFESIONAL • PT | EN | ES',
+      badge: 'EDUCACIÓN PROFESIONAL EN LÍNEA • PT | EN | ES',
       headline: 'Calificación Profesional, Liderazgo y Adaptación para la ',
       headlineHighlight: 'Comunidad Inmigrante en EE. UU.',
       subheadline:
-        'Domine en la práctica el mercado norteamericano con rutas rápidas, manuales interactivos, sesiones en vivo y certificación reconocida en su idioma (Portugués, Inglés y Español).',
+        'Calificación profesional en línea para inmigrantes en Estados Unidos — en portugués, inglés y español, con certificado emitido en alianza con MUST University.',
       primaryCta: 'Conocer los Cursos',
       secondaryCta: 'Ya soy Alumno — Acceder al AVA',
       trustItems: {
@@ -1135,8 +1143,8 @@ export const translations: Record<Language, TranslationContent> = {
         liveBadge: 'SESIONES EN VIVO',
         moduleTitle: 'Estándares Americanos de Excelencia y Liderazgo',
         moduleMeta: 'Manual PDF + Videoclase + Mentoría Multilingüe',
-        certReadyTitle: 'Certificado Oficial Incluido',
-        certReadySub: 'Validación digital para su Resume y LinkedIn en EE. UU.',
+        certReadyTitle: 'Certificado Digital Verificable',
+        certReadySub: 'Emitido en alianza con MUST University (EE. UU.)',
         avaAccessLabel: 'ava.hemingwayschool.com',
       },
     },
@@ -1184,7 +1192,7 @@ export const translations: Record<Language, TranslationContent> = {
         '12 meses de acceso total al Portal del Alumno (AVA)',
         'Manuales diagramados en PDF + Videoclases en PT, EN y ES',
         'Sesiones en vivo para dudas prácticas en EE. UU.',
-        'Certificado Oficial Verificable incluido al finalizar',
+        'Certificado digital verificable de curso libre emitido en alianza con MUST University',
       ],
       viewFullTrackBtn: 'Ver Página de la Ruta',
       backToTracksBtn: 'Volver a Todas las Rutas',
@@ -1410,8 +1418,8 @@ export const translations: Record<Language, TranslationContent> = {
           step: 'PILAR 04',
           title: 'Certificado Verificable',
           description:
-            'Emisión de certificado profesional oficial al concluir la ruta para impulsar su currículum (Resume) y perfil laboral en EE. UU.',
-          highlightTag: 'Validación Digital en EE. UU.',
+            'Emisión de certificado digital verificable de curso libre en alianza con MUST University al concluir la ruta para impulsar su currículum (Resume) en EE. UU.',
+          highlightTag: 'Alianza MUST University',
         },
       ],
       bottomCalloutTitle: '¿Listo para acceder al Ambiente Virtual de Aprendizaje?',
@@ -1420,10 +1428,10 @@ export const translations: Record<Language, TranslationContent> = {
       bottomCalloutCta: 'Acceder al Portal del Alumno (AVA)',
     },
     certificationSection: {
-      eyebrow: 'CERTIFICACIÓN OFICIAL RECONOCIDA',
+      eyebrow: 'CERTIFICACIÓN EN ALIANZA CON MUST UNIVERSITY',
       title: 'Valorice Su Resume en Estados Unidos con Certificación Verificable',
       subtitle:
-        'Al concluir cualquier ruta y aprobar la evaluación final en el AVA, su Certificado Oficial de Hemingway School se emite de inmediato en formato multilingüe.',
+        'Estudias en la plataforma de Hemingway School, con soporte en tu idioma por WhatsApp. Al completar tu ruta, recibes un certificado digital verificable de curso libre, emitido en alianza con MUST University, institución estadounidense con sede en Deerfield Beach, Florida.',
       benefits: [
         {
           title: 'Emisión en Inglés, Portugués o Español',
@@ -1431,31 +1439,32 @@ export const translations: Record<Language, TranslationContent> = {
         },
         {
           title: 'Código Único de Autenticidad',
-          desc: 'Cada certificado cuenta con registro institucional, carga horaria detallada y verificación digital de finalización.',
+          desc: 'Cada certificado de curso libre cuenta con carga horaria detallada y verificación digital de finalización.',
         },
         {
           title: 'Listo para LinkedIn e Impresión Premium',
-          desc: 'Diseño institucional en alta resolución (PDF) ideal para adjuntar en procesos de selección y entrevistas en EE. UU.',
+          desc: 'Diseño en alta resolución (PDF) ideal para adjuntar en procesos de selección y entrevistas en EE. UU.',
         },
       ],
       certMock: {
         header: 'HEMINGWAY SCHOOL',
-        subHeader: 'PROFESSIONAL EDUCATION & LEADERSHIP INSTITUTE • USA',
+        subHeader: 'PARTNERSHIP WITH MUST UNIVERSITY • DEERFIELD BEACH, FL',
         certifiesThat: 'Certificamos para los fines profesionales correspondientes que',
         sampleStudent: 'ALEXANDRE MARTINS SILVA',
-        completedText: 'concluyó con excelencia la Ruta de Calificación Profesional en',
+        completedText: 'concluyó con excelencia el curso libre de calificación profesional en',
         sampleCourse: 'Hospitality, Leadership & American Service Standards',
-        workloadText: 'Carga Horaria: 40 Horas • Modalidad: Educación Profesional Continua',
+        workloadText: 'Carga Horaria: 40 Horas • Curso Libre de Calificación Profesional',
         dateLabel: 'Emitido en',
-        dateValue: 'Stuart, FL • USA',
+        dateValue: 'Stuart / Deerfield Beach, FL • USA',
         verifyCodeLabel: 'Código de Verificación',
         verifyCodeValue: 'HS-USA-2026-8941',
-        directorRole: 'Academic Board • Hemingway School',
-        sealText: 'VERIFIED USA CERTIFICATE',
+        directorRole: 'Hemingway School • MUST University',
+        sealText: 'VERIFIED CERTIFICATE',
         sampleWatermark: 'MODELO',
       },
       ctaPrimary: 'Elegir Mi Ruta y Certificarme',
       ctaSecondary: 'Ya soy Alumno — Emitir en el AVA',
+      mustUniversityLinkLabel: 'Conoce MUST University',
     },
     faqSection: {
       eyebrow: 'PREGUNTAS FRECUENTES (FAQ)',
@@ -1489,7 +1498,7 @@ export const translations: Record<Language, TranslationContent> = {
         {
           question: '5. ¿El Certificado de Hemingway School es válido para mi currículum (Resume) en EE. UU.?',
           answer:
-            '¡Sí! Al concluir las clases y la evaluación de la ruta en el AVA, usted emite al instante su Certificado Profesional Oficial con código de verificación y carga horaria, pudiendo generarlo en Inglés para presentarlo a empleadores estadounidenses, adjuntarlo a su Resume o publicarlo en LinkedIn.',
+            '¡Sí! Al concluir las clases y la evaluación de la ruta en el AVA, usted recibe su certificado digital verificable de curso libre, emitido en alianza con MUST University (con sede en Deerfield Beach, Florida), con código de verificación y carga horaria, pudiendo generarlo en Inglés para presentarlo a empleadores estadounidenses, adjuntarlo a su Resume o publicarlo en LinkedIn.',
         },
       ],
     },
@@ -1517,6 +1526,8 @@ export const translations: Record<Language, TranslationContent> = {
       companyEntity: 'BRAZILIAN EDUCATION LLC',
       companyAddress: '759 SW Federal Highway, Suite 304, Stuart, FL 34994, USA',
       companyDoc: 'Florida LLC • Document # L21000524316',
+      nonDegreeNotice:
+        'Los cursos de Hemingway School son cursos libres de calificación profesional. El certificado se emite en alianza con MUST University y no equivale a un título universitario ni a una licencia profesional.',
       copyright:
         '© 2026 Hemingway School — Brazilian Education LLC (Stuart, FL, USA). Todos los derechos reservados.',
       madeForCommunity: 'Educación Profesional Multilingüe en EE. UU. • PT | EN | ES',
